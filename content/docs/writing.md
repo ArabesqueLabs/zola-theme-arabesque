@@ -37,7 +37,7 @@ tags = ["design", "zola"]
 
 [extra]
 toc = true            # override extra.page.toc_min_headings
-image = "cover.png"   # the social image, beside the page
+image = "cover.png"   # the social image: beside the page if it's a folder, else in static/
 image_alt = "What the image shows"
 +++
 ```
