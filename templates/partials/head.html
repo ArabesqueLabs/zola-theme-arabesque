@@ -41,6 +41,12 @@
   {%- endfor %}
   {%- endif %}
   {%- set social = config.extra.social %}
+  {#- Your profiles elsewhere, as rel="me": a profile that links back to the
+      site can then show that link as verified (Mastodon does). It proves the
+      profiles are yours, so it's there with the other tags off too. #}
+  {%- for profile in social.same_as | default(value=[]) %}
+  <link rel="me" href="{{ profile }}">
+  {%- endfor %}
   {%- if social.enabled %}
   {#- Open Graph (Facebook, LinkedIn, Slack, Mastodon and most others),
       X's cards, and schema.org: from the page, then [extra.social]. #}
@@ -106,11 +112,6 @@
   {%- if social.fediverse_creator | default(value="") %}
   <meta name="fediverse:creator" content="{{ social.fediverse_creator }}">
   {%- endif %}
-  {#- Your profiles elsewhere, as rel="me": a profile that links back to the
-      site can then show that link as verified (Mastodon does). #}
-  {%- for profile in social.same_as | default(value=[]) %}
-  <link rel="me" href="{{ profile }}">
-  {%- endfor %}
   {%- if is_post %}
   <meta property="article:published_time" content="{{ page.date | date(format='%Y-%m-%dT%H:%M:%S%:z') }}">
   {%- if page.updated %}
