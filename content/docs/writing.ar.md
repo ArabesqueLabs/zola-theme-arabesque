@@ -37,7 +37,7 @@ tags = ["تصميم", "Zola"]
 
 [extra]
 toc = true            # يتجاوز extra.page.toc_min_headings
-image = "cover.png"   # صورة المشاركة، بجانب الصفحة
+image = "cover.png"   # صورة المشاركة: بجانب الصفحة إن كانت مجلّدًا، وإلا في static/
 image_alt = "ما تعرضه الصورة"
 +++
 ```
