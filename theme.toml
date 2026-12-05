@@ -94,8 +94,9 @@ enabled = true
 # The image shown with a link to a page that has none of its own (`image`
 # under a page's [extra]): a path in static/ or an address, best at
 # 1200×630; "" for none. A page's own alt text is `image_alt` beside `image`.
-# A local image's size goes in the tags, one wider than 1200 pixels is
-# scaled down to that width, and one that isn't there is left out.
+# A local image's size goes in the tags, and one wider than 1200 pixels
+# is scaled down to that width. A page's image that isn't there gives way
+# to this one; this one, if it isn't there, is left out.
 image = ""
 # What the image shows, for people who can't see it.
 image_alt = ""
@@ -112,7 +113,8 @@ schema_org = true
 # named by `extra.author`, then `author`, then the site's title.
 publisher_type = "Person"
 # Your profiles elsewhere, for schema.org's sameAs, and as rel="me" links
-# (a profile that links back to the site can then show it as verified):
+# (a profile that links back to the site can then show it as verified;
+# these stay with enabled = false):
 #   same_as = ["https://github.com/you", "https://example.social/@you"]
 same_as = []
 
