@@ -1,0 +1,13 @@
+{#- Questions and their answers, folded away (the system's disclosure group):
+      items = [
+        { question = "Does it work without JavaScript?", answer = "Yes: *everything* but search." },
+      ]
+    answer is Markdown. -#}
+<div class="al-disclosure-group zt-faq">
+  {%- for item in block.items | default(value=[]) %}
+  <details class="al-disclosure zt-details">
+    <summary>{{ item.question }}</summary>
+    <div class="al-disclosure__body">{{ item.answer | markdown | safe }}</div>
+  </details>
+  {%- endfor %}
+</div>

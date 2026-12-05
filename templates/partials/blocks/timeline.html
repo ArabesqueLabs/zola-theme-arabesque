@@ -1,0 +1,21 @@
+{#- What happened, in order, along a line (the system's timeline): a job,
+    a degree, a release, a talk:
+      items = [
+        { time = "2022 to now", title = "Lead designer", place = "Souk, Cairo",
+          text = "Markdown: what you did, and what came of it.", current = true },
+        { time = "2018 to 2022", title = "Designer", place = "Example Ltd" },
+      ]
+    current: its marker in the accent. Newest first, unless the order is the point. -#}
+<ol class="al-timeline zt-timeline">
+  {%- for item in block.items | default(value=[]) %}
+  <li>
+    <span class="al-timeline__marker"{% if item.current %} data-tone="accent"{% endif %} aria-hidden="true"></span>
+    <div class="al-timeline__event">
+      {%- if item.time is defined %}<span class="al-timeline__time"><bdi>{{ item.time }}</bdi></span>{% endif %}
+      <h3 class="al-timeline__title">{{ item.title }}</h3>
+      {%- if item.place is defined %}<p class="zt-timeline__place">{{ item.place }}</p>{% endif %}
+      {%- if item.text is defined %}<div class="al-timeline__body">{{ item.text | markdown | safe }}</div>{% endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>
