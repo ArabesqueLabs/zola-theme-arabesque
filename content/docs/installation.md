@@ -12,6 +12,12 @@ In your site's directory, add the theme as a Git submodule, so you can update it
 
 {{ <command text="git submodule add https://github.com/ArabesqueLabs/zola-theme-arabesque.git themes/arabesque" /> }}
 
+To stay on a version rather than whatever the theme's main branch has, check out its tag:
+
+{{ <command text="git -C themes/arabesque checkout v0.2.0" /> }}
+
+The [changelog](https://github.com/ArabesqueLabs/zola-theme-arabesque/blob/main/CHANGELOG.md) says what changed in each version, and what to do when you move to it.
+
 Or download it into `themes/arabesque`. Then name it in your `config.toml`:
 
 {% <code caption="config.toml"> %}

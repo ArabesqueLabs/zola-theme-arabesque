@@ -12,6 +12,12 @@ weight = 1
 
 {{ <command text="git submodule add https://github.com/ArabesqueLabs/zola-theme-arabesque.git themes/arabesque" /> }}
 
+ولتبقى على إصدار بعينه بدل ما في الفرع الرئيسي للقالب، انتقل إلى وسمه:
+
+{{ <command text="git -C themes/arabesque checkout v0.2.0" /> }}
+
+ويذكر [سجلّ التغييرات](https://github.com/ArabesqueLabs/zola-theme-arabesque/blob/main/CHANGELOG.md) ما تغيّر في كل إصدار، وما تفعله حين تنتقل إليه.
+
 أو نزّله إلى `themes/arabesque`. ثم سمِّه في ملف `config.toml`:
 
 {% <code caption="config.toml"> %}

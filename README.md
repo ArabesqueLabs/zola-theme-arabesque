@@ -25,7 +25,10 @@ Zola 0.23 or later. In your site:
 
 ```sh
 git submodule add https://github.com/ArabesqueLabs/zola-theme-arabesque.git themes/arabesque
+git -C themes/arabesque checkout v0.2.0   # a version, rather than whatever main is
 ```
+
+Each version is a tag; the [changelog](https://github.com/ArabesqueLabs/zola-theme-arabesque/blob/main/CHANGELOG.md) says what changed in each, and what to do when you move to it.
 
 Then in `config.toml`:
 
@@ -105,6 +108,16 @@ scripts/screenshots.mjs       takes the demo's screenshots, the README's and the
 `theme.css` follows the design system's rules: tokens only, logical properties only. Its classes start `zt-`; the system's, `al-`. It's unlayered, so it wins over the system's layers, and your own `extra.stylesheets` win over both.
 
 To move to a newer design system: `scripts/vendor-arabesque.sh 0.10.0`, then read its [changelog](https://github.com/ArabesqueLabs/design-system/blob/main/CHANGELOG.md): before 1.0, a minor version may rename or remove classes.
+
+To release a version: each change adds a line under **Unreleased** in [`CHANGELOG.md`](https://github.com/ArabesqueLabs/zola-theme-arabesque/blob/main/CHANGELOG.md) as it lands. To release, that section becomes the version, with its date, and a new empty **Unreleased** goes above it, with the links at the foot updated; then tag the commit (`jj tag set v0.3.0 -r <commit>`), push the tag, and make a GitHub release with that section as its notes. A contribution from someone else gets a thank-you in its version's notes, and a line under **Thanks** below.
+
+## Thanks
+
+To the people who've made the theme better:
+
+- [Max Maass](https://github.com/malexmave): `rel="me"` links, so profiles elsewhere can show the site as verified ([#7](https://github.com/ArabesqueLabs/zola-theme-arabesque/pull/7)); a robots tag for each page ([#8](https://github.com/ArabesqueLabs/zola-theme-arabesque/pull/8)); and the sizes of social images, with large ones scaled down ([#9](https://github.com/ArabesqueLabs/zola-theme-arabesque/pull/9)).
+
+A merged pull request adds you here, and to the [changelog](https://github.com/ArabesqueLabs/zola-theme-arabesque/blob/main/CHANGELOG.md) under the version it's in. And thanks to everyone who [reports a problem](https://github.com/ArabesqueLabs/zola-theme-arabesque/issues): it's how the theme gets better for the next person.
 
 ## Licence
 
