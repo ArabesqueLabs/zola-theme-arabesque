@@ -105,7 +105,7 @@ animate = true               # let it draw itself in, once
 | `extra.page.page_nav` | true | Links to the pages either side, at the foot |
 | `extra.page.back_to_top_after` | 0.5 | Show "Back to top" once the page has scrolled this many screens |
 
-A page can show or hide its own contents with `toc = true` or `toc = false` under `[extra]` in its front matter, and set a social image with `image = "cover.png"`, with `image_alt` for what it shows. `robots = "noindex"` keeps a page out of search engines' results, for a page like a legal notice or a thank-you page; it takes any value of the robots meta tag, such as `"noindex, nofollow"`.
+A page can show or hide its own contents with `toc = true` or `toc = false` under `[extra]` in its front matter, and set a social image with `image = "cover.png"`, with `image_alt` for what it shows. `robots = "noindex"` keeps a page out of search engines' results, for a page like a legal notice or a thank-you page; it takes any value of the robots meta tag, such as `"noindex, nofollow"`. A page with `noindex` is left out of the sitemap too, and so are a section's numbered pages.
 
 ## The footer
 
@@ -134,7 +134,7 @@ feed_link = true   # an icon linking the Atom feed, after the links
 
 ## Sharing and search
 
-Each page describes itself to the sites and apps that preview links: Open Graph (Facebook, LinkedIn, Slack, Discord, Mastodon and most others) and X's cards. It describes itself to search engines too, with schema.org data: the site on the home page, a blog post for each dated page, and a web page for the rest. With nothing set, the tags use each page's title, description, date, tags, authors and image, then the site's. A local image, beside the page or in static/, is described with its size, and scaled down to 1200 pixels wide if it's wider, so previews load a small file; one that isn't there is left out rather than linked. Set only what you want to add:
+Each page describes itself to the sites and apps that preview links: Open Graph (Facebook, LinkedIn, Slack, Discord, Mastodon and most others) and X's cards. It describes itself to search engines too, with schema.org data: the site on the home page, a blog post for each dated page, and a web page for the rest. With nothing set, the tags use each page's title, description, date, tags, authors and image, then the site's. A page's `image` is beside it when the page is a folder with its images (`post/index.md`, or a section's `_index.md`), and otherwise a path in static/ (`"cover.png"` or `"/cover.png"`). A local image is described with its size, and scaled down to 1200 pixels wide if it's wider, so previews load a small file. If a page's image isn't there, the site's is used; if that isn't there either, there's no image, rather than a link to nothing. Set only what you want to add:
 
 ```toml
 [extra.social]
@@ -149,7 +149,7 @@ same_as = ["https://github.com/you"]     # your profiles elsewhere
 
 Each profile in `same_as` is also linked as `rel="me"`, so a profile that links back to the site can show that link as verified, as Mastodon does.
 
-`enabled = false` turns all of the tags off, and `schema_org = false` just the schema.org data.
+`enabled = false` turns all of the tags off but the `rel="me"` links, and `schema_org = false` just the schema.org data.
 
 ## Everything else
 
