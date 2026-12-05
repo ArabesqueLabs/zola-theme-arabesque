@@ -6,6 +6,8 @@ weight = 6
 
 A landing page is a hero, as the home page's, then **blocks**: sections of the page, listed in its front matter, shown in that order. You fill in their fields; there's no template code to write. See [an example](@/landing.md), and [its source](https://github.com/ArabesqueLabs/zola-theme-arabesque/blob/main/content/landing.md).
 
+{{ <figure src="/screenshots/landing.webp" alt="The example landing page: a hero on the pattern, a row of shop names, then four features, each with an icon, a title and a line." caption="The [example](@/landing.md): a hero, then the `logos` and `features` blocks." width={1200} height={1100} /> }}
+
 ```toml
 +++
 title = "Souk"
@@ -76,6 +78,8 @@ An `icon` is one of the design system's: `arrow`, `board`, `calendar`, `check`, 
 
 ### Pricing and team
 
+{{ <figure src="/screenshots/pricing.webp" alt="Three plans side by side: Starter at $9 a month, Pro at $29 marked Recommended, and Markets with Let's talk; a Monthly and Yearly switch above them." caption="The `pricing` block, monthly." width={1200} height={613} /> }}
+
 A plan with both a `monthly` and a `yearly` price gets the switch above the plans; it works without a script. A plan with one `price` ("Free", "Let's talk") shows it in both. The `featured` plan is marked "Recommended", or with its own `ribbon`, and its button is the main one.
 
 ```toml
@@ -88,6 +92,8 @@ items = [
   { name = "Markets", price = "Let's talk", action = { name = "Get in touch", url = "@/contact.md" } },
 ]
 ```
+
+{{ <figure src="/screenshots/team.webp" alt="Three people, each with their initials in a coloured circle, their name, their role in the accent, and a line about them." caption="The `team` block, with initials in place of photos." width={1200} height={373} /> }}
 
 Someone without a photo gets their initials, on one of the design system's tints, in turn.
 

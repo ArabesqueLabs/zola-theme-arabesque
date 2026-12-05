@@ -301,7 +301,7 @@ main:focus { outline: none; }
 .zt-details .al-disclosure__body > * + * { margin-block-start: 1em; }
 .zt-figure { display: flex; flex-direction: column; gap: var(--al-space-2); }
 .zt-figure figcaption { font-size: var(--al-text-sm); color: var(--al-color-text-muted); }
-.zt-figure img { margin-inline: auto; }
+.zt-figure img { margin-inline: auto; border: var(--al-border-hairline) solid var(--al-color-line); }
 .zt-cta { margin-block: var(--al-space-12); }
 .zt-prose .al-button + :is(.al-button, .al-link) { margin-inline-start: var(--al-space-4); }
 .zt-command { inline-size: fit-content; max-inline-size: 100%; }

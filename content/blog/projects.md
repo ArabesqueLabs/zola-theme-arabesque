@@ -12,6 +12,8 @@ A list of links suits a guide, and a column of dated articles suits a blog. Neit
 
 Each project is a card: its picture across the top, its title, the one sentence from its description, then its year and links to its site and its source. A source on GitHub gets GitHub's mark. The whole card is a link to the project's page, and its site and source are links of their own above it, so each goes where it says.
 
+{{ <figure src="/screenshots/projects.webp" alt="The projects page: a card for each project, with a picture or a letter on the pattern, its title, a sentence, its year and links." caption="The [Projects](@/projects/_index.md) page." width={1200} height={750} /> }}
+
 A project with no picture isn't left blank. Its title's first letter sits on the quiet pattern, in the display face: Latin or Arabic, whichever the title begins with.
 
 ## Groups

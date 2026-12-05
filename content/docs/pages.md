@@ -27,6 +27,8 @@ The page's `title` and `description` are its heading and its lede.
 
 ## A contact page
 
+{{ <figure src="/screenshots/contact.webp" alt="The contact page: its heading with a status, Replying within a working day, and a Book a call button; then Ways to reach us, as rows of a label and a link; then the start of a form." caption="The [example](@/contact.md): a heading, `facts`, then a `form`." width={1200} height={1300} /> }}
+
 ```toml
 +++
 title = "Contact Souk"
@@ -66,6 +68,8 @@ items = [
 
 For a person, leave out the offices, and perhaps the form: a `facts` block of ways to reach you, a status, and a link to book a call are often enough. For a company, add another `facts` block with its registered details. The [example](@/contact.md) has all of these.
 
+{{ <figure src="/screenshots/offices.webp" alt="Two office cards, Cairo and London: each an address, opening hours, and a phone number or an email; Cairo's map shown, London's with a Show the map button and a link to OpenStreetMap." caption="The `offices` block, Cairo's map shown." width={1200} height={868} /> }}
+
 An office's map isn't loaded with the page. Its card links to OpenStreetMap, and, with the script, has a button that shows the map in the page, from OpenStreetMap, only when someone asks for it.
 
 ## Forms
@@ -94,9 +98,13 @@ Each field takes a `name` (what the service receives), a `label`, and:
 
 `hidden = { _subject = "From the contact page" }` on the block sends fields as they are, and `submit` names its button.
 
+{{ <figure src="/screenshots/form-errors.webp" alt="The form sent empty: a box at the top, There is a problem, listing four errors as links; each field outlined in red, with its error above it." caption="Sent empty: the errors at the top, and beside each field." width={1200} height={1145} /> }}
+
 With the script, a form is checked when it's sent, as GOV.UK's forms are: every mistake is listed at the top, each a link to its field, and said again beside the field. Without it, the browser checks the needed fields itself.
 
 ## A résumé
+
+{{ <figure src="/screenshots/resume.webp" alt="A résumé: initials in a circle beside the name, a line about her, a status, a Download as PDF button and three links; a summary; then Experience, as a timeline." caption="The [example](@/resume/index.md)." width={1200} height={1500} /> }}
 
 ```toml
 +++

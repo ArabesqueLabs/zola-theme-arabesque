@@ -35,6 +35,8 @@ add_color_scheme = false
 
 {{ <command text="zola serve" /> }}
 
+{{ <figure src="/screenshots/home-light.webp" alt="The demo's home page: the header, the hero on the pattern with a title, a lede and links, and the latest posts below." caption="What `zola serve` shows: the hero, then the latest posts." width={1200} height={750} /> }}
+
 Open the address it prints. The home page shows your `content/_index.md` with the hero, then the latest posts from `content/blog/`. Add a menu, a footer and a second language next: see [Configuration](@/docs/configuration.md).
 
 {% <notice kind="success" title="Try the demo first"> %}

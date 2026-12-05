@@ -10,6 +10,8 @@ The theme's defaults are in its `theme.toml`. To change one, set the same key un
 
 The header shows your site's title (with a logo, if you set one), your menu, the language link and the theme button. Under the medium breakpoint the menu folds behind a button.
 
+{{ <figure src="/screenshots/header.webp" alt="The header: the logo and site title at the start; search, the menu, the language link and the theme button at the end." caption="The header, with a logo, a menu of three links and a group, and its tools." width={1200} height={81} /> }}
+
 ```toml
 [extra.header]
 logo = "logo.svg"      # a path in static/, shown before the title
@@ -45,11 +47,17 @@ items = [
 ]
 ```
 
+{{ <figure src="/screenshots/menu-group.webp" alt="The header with the Examples group open: a list below it of five links, each with a line about it; Landing page, the current page, in the accent." caption="A group, open. On one of its pages, the group is underlined, as a link to the current section is." width={1200} height={368} /> }}
+
+{{ <figure src="/screenshots/menu-folded.webp" alt="The folded menu on a phone: About and Blog, then the word Examples over its five links, set in, then Docs and the language link." caption="Folded, on a phone." width={420} height={707} /> }}
+
 It opens and closes without a script, and Escape or a click outside closes it. The script only keeps the button's state for screen readers, and places the list in browsers that can't anchor it in CSS.
 
 ## The home page
 
 The home page is your `content/_index.md`. Its hero comes from `[extra.hero]` in that file's front matter, and its content follows the hero.
+
+{{ <figure src="/screenshots/hero-light.webp" alt="The home page's hero: a title, a lede and links, on the drawn pattern, with a profile picture in the focal tile's place." caption="The hero, with `image_style = \"portrait\"` and no image: a placeholder in the focal tile's place." width={1200} height={336} /> }}
 
 ```toml
 +++
@@ -120,7 +128,11 @@ animate = true               # let it draw itself in, once
 
 A page can show or hide its own contents with `toc = true` or `toc = false` under `[extra]` in its front matter, and set a social image with `image = "cover.png"`, with `image_alt` for what it shows. `robots = "noindex"` keeps a page out of search engines' results, for a page like a legal notice or a thank-you page; it takes any value of the robots meta tag, such as `"noindex, nofollow"`. A page with `noindex` is left out of the sitemap too, and so are a section's numbered pages.
 
+{{ <figure src="/screenshots/toc.webp" alt="A page of this guide: \"On this page\" in a column beside it, breadcrumbs, the title, a lede and the reading time." caption="\"On this page\" beside a page with four or more `h2` headings." width={1200} height={750} /> }}
+
 ## The footer
+
+{{ <figure src="/screenshots/footer.webp" alt="The footer: two lines of credits at the start; Archive, Tags, GitHub and the feed at the end." caption="The footer, with its credits and four links." width={1144} height={70} /> }}
 
 ```toml
 [[extra.footer.links.en]]
@@ -163,6 +175,8 @@ same_as = ["https://github.com/you"]     # your profiles elsewhere
 Each profile in `same_as` is also linked as `rel="me"`, so a profile that links back to the site can show that link as verified, as Mastodon does.
 
 `enabled = false` turns all of the tags off but the `rel="me"` links, and `schema_org = false` just the schema.org data.
+
+{{ <figure src="/screenshots/search.webp" alt="The search page: a search field with \"pattern\" typed in it, the number of results, and each result's title and an extract with the word marked." caption="Search, as people type: the address keeps the query, so a search can be shared." width={1200} height={750} /> }}
 
 ## Everything else
 

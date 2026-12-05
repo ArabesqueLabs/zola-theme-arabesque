@@ -35,6 +35,8 @@ add_color_scheme = false
 
 {{ <command text="zola serve" /> }}
 
+{{ <figure src="/screenshots/home-light-ar.webp" alt="الصفحة الرئيسية للعرض التجريبي: الترويسة، والواجهة على النقش بعنوان ومقدمة وروابط، وآخر المقالات تحتها." caption="ما يعرضه `zola serve`: الواجهة، ثم آخر المقالات." width={1200} height={750} /> }}
+
 افتح العنوان الذي يطبعه. تعرض الصفحة الرئيسية ملف `content/_index.md` مع الواجهة، ثم أحدث المقالات من `content/blog/`. وبعد ذلك أضف قائمة وتذييلًا ولغة ثانية: راجع [الإعداد](@/docs/configuration.ar.md).
 
 {% <notice kind="success" title="جرّب العرض التوضيحي أولًا"> %}

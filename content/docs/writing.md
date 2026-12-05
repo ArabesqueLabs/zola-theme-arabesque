@@ -10,6 +10,8 @@ The theme reads Zola's own front matter, and a little of its own under `[extra]`
 
 A section's pages are listed one of two ways. Sorted by date, each is an article: its date and reading time, its title, then its description or summary. Sorted any other way (by weight, by title), it's a list of links, as in this guide.
 
+{{ <figure src="/screenshots/blog.webp" alt="The blog: its title and description, then each post with its date and reading time, its title and its description." caption="A section sorted by date: an article for each page." width={1200} height={750} /> }}
+
 ```toml
 +++
 title = "Blog"
@@ -56,6 +58,8 @@ These go beyond Zola's usual templates. Give a page one with `template`:
 
 A section of projects shows its pages as cards: each one's picture, title, description, year, and links to its site and source. Its subsections follow, each under its own title, as the [Projects](@/projects/_index.md) page shows with its experiments. Give the section two templates, one for itself and one for its pages:
 
+{{ <figure src="/screenshots/projects.webp" alt="The projects page: a card for each project, with a picture or a letter on the pattern, its title, a sentence, its year and links." caption="The projects template: a card for each page." width={1200} height={750} /> }}
+
 ```toml
 +++
 title = "Projects"
@@ -87,6 +91,8 @@ A project with no picture shows its title's first letter on the quiet pattern. O
 ## Footnotes
 
 A footnote is written `[^1]` where it's cited, and `[^1]: The note.` anywhere below. With `bottom_footnotes = true` under `[markdown]` in `config.toml`, the notes gather at the foot of the page, numbered, each with a link back to where it's cited; a note cited twice has a link back to each. Without it, the notes stay where they're written, and the theme's script adds the links back.
+
+{{ <figure src="/screenshots/footnotes.webp" alt="A footnote at the foot of a page, after a hairline: its number, its text, and two arrows pointing up, numbered 1 and 2: links back to the two places it's cited." caption="A note, and its way back." width={768} height={102} /> }}
 
 ## Code
 
