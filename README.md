@@ -157,6 +157,7 @@ animate = true               # it draws itself in once (never under reduced moti
 
 In a page's front matter, under `[extra]`: `toc = true | false` overrides the contents, and `image = "cover.png"` (beside the page when it's a folder with an `index.md`, else in static/, or an address) is its social image, with `image_alt` for its alt text. `draft = true` adds a Draft badge; `authors = [...]` names who wrote it. `robots = "noindex"` asks search engines to leave the page out of their results (any value of the robots meta tag works, such as `"noindex, nofollow"`); it works on a section's `_index.md` too. With `noindex`, the page (and a section's numbered pages) is left out of `sitemap.xml`.
 
+
 ### Sharing and search
 
 Each page describes itself to the sites and apps that preview links (Open Graph, for Facebook, LinkedIn, Slack, Discord, Mastodon and most others; X's cards) and to search engines (schema.org JSON-LD: the site on the home page, a `BlogPosting` for each dated page, a `WebPage` or `CollectionPage` for the rest). With nothing set, the tags use each page's title, description, date, tags, authors and image, then the site's. A page's `image` is beside it when the page is a folder with its images (`post/index.md`, or a section's `_index.md`), and otherwise a path in static/. A local image is described with its size, scaled down to 1200 pixels wide if it's wider, and left out if the file isn't there; an address or an SVG is used as it is.
