@@ -1,0 +1,15 @@
+{#- Who uses it, as their logos in one colour (the system's logo wall):
+      items = [
+        { name = "Acme", image = "logos/acme.svg", url = "https://acme.example" },
+        { name = "Nakhla" },     # no image: the name, set as a wordmark
+      ] -#}
+<ul class="al-logos zt-logos" role="list">
+  {%- for item in block.items | default(value=[]) %}
+  <li>
+    {%- if item.url is defined %}<a href="{{ <zt.url path={item.url} /> | safe }}">{% endif %}
+    {%- if item.image is defined %}<img src="{{ <zt.url path={item.image} /> | safe }}" alt="{{ item.name }}" loading="lazy">
+    {%- else %}<span class="al-logos__wordmark">{{ item.name }}</span>{% endif %}
+    {%- if item.url is defined %}</a>{% endif %}
+  </li>
+  {%- endfor %}
+</ul>

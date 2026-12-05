@@ -1,0 +1,11 @@
+{#- The latest pages of a section (set by partials/blocks.html):
+      section = "blog/_index.md"   # by default, the home page's ([extra.home])
+      count = 5                    # by default, the home page's
+    with a link to the rest when there are more. -#}
+{%- set dated = pages[0].date %}
+{%- set heading = "h3" %}
+{%- include "partials/page_list.html" %}
+{#- More than the list shows: a link to the rest, below it. #}
+{%- if listed.pages | length > pages | length or listed.subsections | length > 0 %}
+<p class="zt-section-foot"><a class="al-link al-link--arrow" href="{{ listed.permalink | safe }}">{{ t.see_all }}{{ <zt.icon name="arrow" class="al-mirror" /> }}</a></p>
+{%- endif %}

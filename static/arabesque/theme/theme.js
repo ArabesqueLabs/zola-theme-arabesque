@@ -279,7 +279,29 @@ function labelTasks(root = document) {
   }
 }
 
+// The header's groups: the popover opens and closes by itself; this keeps
+// the button's aria-expanded in step, and places the popover under its
+// button where the browser can't anchor it in CSS.
+function initMenuGroups() {
+  const menus = document.querySelectorAll(".zt-menu-group__menu[popover]");
+  if (!menus.length) return;
+  const anchored = CSS.supports("position-area: block-end");
+  for (const menu of menus) {
+    const button = document.querySelector(`[popovertarget="${menu.id}"]`);
+    if (!button) continue;
+    menu.addEventListener("toggle", async (e) => {
+      const open = e.newState === "open";
+      button.setAttribute("aria-expanded", String(open));
+      if (open && !anchored) {
+        const { place } = await import("../js/position.js");
+        place(menu, button);
+      }
+    });
+  }
+}
+
 initSiteHeaders();
+initMenuGroups();
 initThemeToggle();
 labelTasks();
 initMermaid();

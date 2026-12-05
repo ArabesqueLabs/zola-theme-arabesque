@@ -1,0 +1,24 @@
+{#- What it does, as many to a row as fit, each with an icon or a picture:
+      items = [
+        { icon = "language", title = "Bilingual", text = "Right to left, and left to right.", url = "@/docs/languages.md" },
+        { image = "icons/moon.svg", title = "Dark mode", text = "As the visitor's setting." },
+      ]
+    icon: one of the system's (arabesque/icons.svg); image: in static/, or
+    an address; url: where the title links to. -#}
+<ul class="al-grid zt-features" role="list">
+  {%- for item in block.items | default(value=[]) %}
+  <li class="zt-feature">
+    {%- if item.image is defined %}
+    <img class="zt-feature__image" src="{{ <zt.url path={item.image} /> | safe }}" alt="" loading="lazy">
+    {%- elif item.icon is defined %}
+    <span class="zt-feature__icon">{{ <zt.icon name={item.icon} /> }}</span>
+    {%- endif %}
+    {%- if item.title is defined %}
+    <h3 class="zt-feature__title">{% if item.url is defined %}<a href="{{ <zt.url path={item.url} /> | safe }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h3>
+    {%- endif %}
+    {%- if item.text is defined %}
+    <p class="zt-feature__text">{{ item.text | markdown(inline=true) | safe }}</p>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>

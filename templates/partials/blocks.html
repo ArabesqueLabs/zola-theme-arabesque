@@ -1,0 +1,71 @@
+{#- A page's blocks, in order: set `blocks` (front matter's
+    [[extra.blocks]]) and `content` (the page's Markdown, for a "content"
+    block). Each is a section of the page with, when it has them, an
+    eyebrow, a title and a lede over what its type shows:
+
+      [[extra.blocks]]
+      type = "features"       # content, latest, features, logos,
+                              # testimonials, stats, steps, faq or cta
+      id = "why"              # to link to it: #why
+      eyebrow = "Why Souk"
+      title = "Everything a shop needs"
+      lede = "In *both* languages."   # Markdown, as every text field
+
+    What each type takes is written at the top of its partial, in
+    partials/blocks/. A type the theme doesn't know is skipped. -#}
+{%- for block in blocks %}
+{%- set n = loop.index %}
+{%- set head_id = block.id | default(value="zt-block-" ~ n) ~ "-title" %}
+{%- set eyebrow = block.eyebrow | default(value="") %}
+{%- set title = block.title | default(value="") %}
+{%- set lede = block.lede | default(value="") %}
+
+{%- if block.type == "content" %}
+{%- if not block.text is defined and not content %}{% continue %}{% endif %}
+{%- elif block.type == "latest" %}
+{#- The latest pages of a section: there's nothing to show without them. #}
+{%- set path = block.section | default(value=config.extra.home.section) %}
+{%- if not path %}{% continue %}{% endif %}
+{%- set listed = get_section(path=path, lang=lang) %}
+{%- set count = block.count | default(value=config.extra.home.count) %}
+{%- set pages = listed.pages[:count] %}
+{%- if pages | length == 0 %}{% continue %}{% endif %}
+{%- if not block.eyebrow is defined %}{% set eyebrow = t.latest %}{% endif %}
+{%- if not title %}{% set title = listed.title or t.latest %}{% endif %}
+{%- elif block.type == "cta" %}
+{#- A call to action is its own title, on its own ground. #}
+{%- include "partials/blocks/cta.html" %}
+{%- continue %}
+{%- elif not block.type in ["features", "logos", "testimonials", "stats", "steps", "faq"] %}
+{%- continue %}
+{%- endif %}
+
+<section class="al-section zt-block zt-block--{{ block.type }}"{% if block.id is defined %} id="{{ block.id }}"{% endif %}{% if title %} aria-labelledby="{{ head_id }}"{% endif %}>
+  <div class="al-page">
+    {%- if title %}
+    <div class="al-cluster al-cluster--between zt-section-head">
+      <hgroup class="al-section__head">
+        {%- if eyebrow %}
+        <p class="al-eyebrow">{{ eyebrow }}</p>
+        {%- endif %}
+        <h2 class="al-section__title" id="{{ head_id }}">{{ title }}</h2>
+        {%- if lede %}
+        <p class="al-section__lede al-lede">{{ lede | markdown(inline=true) | safe }}</p>
+        {%- endif %}
+      </hgroup>
+    </div>
+    {%- elif lede %}
+    <p class="al-lede zt-block__lede">{{ lede | markdown(inline=true) | safe }}</p>
+    {%- endif %}
+    {%- if block.type == "content" %}{% include "partials/blocks/content.html" %}
+    {%- elif block.type == "latest" %}{% include "partials/blocks/latest.html" %}
+    {%- elif block.type == "features" %}{% include "partials/blocks/features.html" %}
+    {%- elif block.type == "logos" %}{% include "partials/blocks/logos.html" %}
+    {%- elif block.type == "testimonials" %}{% include "partials/blocks/testimonials.html" %}
+    {%- elif block.type == "stats" %}{% include "partials/blocks/stats.html" %}
+    {%- elif block.type == "steps" %}{% include "partials/blocks/steps.html" %}
+    {%- elif block.type == "faq" %}{% include "partials/blocks/faq.html" %}
+    {%- endif %}
+  </div>
+</section>
+{%- endfor %}
