@@ -1,0 +1,26 @@
+{#- Zola's sitemap, without the pages and sections that ask search engines to
+    leave them out (`robots` under their [extra], with "noindex"), nor the
+    numbered pages of such a section (…/page/2/: they carry its robots tag,
+    and no extra of their own): a page in the sitemap but marked noindex is a conflict
+    search engines report. -#}
+{%- set_global hidden = "" -%}
+{%- for sitemap_entry in entries -%}
+{%- if sitemap_entry.extra and sitemap_entry.extra.robots | default(value="") is containing(pat="noindex") %}{% set_global hidden = hidden ~ " " ~ sitemap_entry.permalink %}{% endif -%}
+{%- endfor -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    {%- for sitemap_entry in entries %}
+    {%- if hidden and sitemap_entry.extra and sitemap_entry.extra.robots | default(value="") is containing(pat="noindex") %}{% continue %}{% endif %}
+    {%- if hidden and sitemap_entry.extra is none %}
+    {%- set_global under = false %}
+    {%- for section in hidden | trim | split(pat=" ") %}{% if sitemap_entry.permalink is starting_with(pat=section) and sitemap_entry.permalink | replace(from=section, to="") is matching(pat="^[^/]+/[0-9]+/?$") %}{% set_global under = true %}{% endif %}{% endfor %}
+    {%- if under %}{% continue %}{% endif %}
+    {%- endif %}
+    <url>
+        <loc>{{ sitemap_entry.permalink | escape_xml | safe }}</loc>
+        {%- if sitemap_entry.updated %}
+        <lastmod>{{ sitemap_entry.updated }}</lastmod>
+        {%- endif %}
+    </url>
+    {%- endfor %}
+</urlset>
