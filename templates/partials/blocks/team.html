@@ -1,0 +1,36 @@
+{#- People, as many to a row as fit: a photo (or their initials, on a tint),
+    their name and role, a line about them, and links:
+      items = [
+        { name = "Huda Mansour", role = "Founder", image = "people/huda.jpg",
+          text = "Started Souk to sell her family's dates.",
+          links = [{ name = "Website", url = "https://example.com" }] },
+        { name = "Omar Khatib", role = "Engineer" },   # no image: "OK", on a tint
+      ]
+    image: in static/, or an address. initials and tint (teal, blue, green,
+    yellow, orange, pink, purple, cyan) choose the placeholder's. -#}
+{%- set tints = ["teal", "blue", "green", "orange", "purple", "cyan", "pink", "yellow"] %}
+<ul class="al-grid zt-team" role="list">
+  {%- for person in block.items | default(value=[]) %}
+  <li class="zt-person">
+    {%- if person.image is defined %}
+    <img class="al-avatar al-avatar--xl zt-person__photo" src="{{ <zt.url path={person.image} /> | safe }}" alt="" loading="lazy">
+    {%- else %}
+    {%- set words = person.name | split(pat=" ") %}
+    {%- set initials = person.initials | default(value=(words | first | truncate(length=1, end="")) ~ (words | last | truncate(length=1, end="") if words | length > 1 else "")) %}
+    <span class="al-avatar al-avatar--xl zt-person__photo" data-tint="{{ person.tint | default(value=tints[loop.index0 % 8]) }}" aria-hidden="true">{{ initials }}</span>
+    {%- endif %}
+    <div class="zt-person__about">
+      <h3 class="zt-person__name">{{ person.name }}</h3>
+      {%- if person.role is defined %}<p class="zt-person__role">{{ person.role }}</p>{% endif %}
+      {%- if person.text is defined %}<p class="zt-person__text">{{ person.text | markdown(inline=true) | safe }}</p>{% endif %}
+      {%- if person.links is defined %}
+      <ul class="al-cluster zt-person__links" role="list">
+        {%- for link in person.links %}
+        <li><a class="al-link" href="{{ <zt.url path={link.url} /> | safe }}">{{ link.name }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ul>

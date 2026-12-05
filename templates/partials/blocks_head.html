@@ -1,0 +1,48 @@
+{#- The heading of a page made of blocks (contact.html, resume.html): where
+    it sits, then, from its front matter, a photo or initials, the title,
+    the lede, a status, its actions and its links:
+      [extra]
+      image = "me.jpg"        # beside the page if it's a folder, else in static/; or an address
+      initials = "LH"         # with no image (tint: the placeholder's colour)
+      status = { text = "Open to work", tone = "success" }   # success, warning, danger, info
+      actions = [{ name = "Book a call", url = "https://cal.com/you" }]   # the first is the main one
+      links = [{ name = "Email", url = "mailto:you@example.com" }, { name = "GitHub", url = "https://github.com/you", icon = "github" }]
+    Set `pdf` too, and a "Download as PDF" button joins the actions. -#}
+{%- set x = current.extra %}
+{%- set ancestors = current.ancestors %}
+{%- include "partials/breadcrumbs.html" %}
+<header class="al-page-head zt-head zt-blocks-head{% if x.image is defined or x.initials is defined %} zt-blocks-head--photo{% endif %}">
+  {%- if x.image is defined %}
+  {%- if current.colocated_path and not x.image is starting_with(pat="http") and not x.image is starting_with(pat="/") %}{% set src = current.permalink ~ x.image %}{% else %}{% set src = <zt.url path={x.image} /> %}{% endif %}
+  <img class="al-avatar zt-blocks-head__photo" src="{{ src | safe }}" alt="">
+  {%- elif x.initials is defined %}
+  <span class="al-avatar zt-blocks-head__photo" data-tint="{{ x.tint | default(value='teal') }}" aria-hidden="true">{{ x.initials }}</span>
+  {%- endif %}
+  <div class="zt-blocks-head__text">
+    <h1>{{ current.title }}</h1>
+    {%- if current.description %}<p class="al-page-head__lede">{{ current.description }}</p>{% endif %}
+    {%- if x.status is defined %}
+    <p class="zt-blocks-head__status"><span class="al-status al-status--{{ x.status.tone | default(value='success') }}">{{ x.status.text }}</span></p>
+    {%- endif %}
+    {%- set actions = x.actions | default(value=[]) %}
+    {%- if actions | length > 0 or x.pdf is defined %}
+    <div class="al-cluster zt-blocks-head__actions">
+      {%- for action in actions %}
+      <a class="al-button{% if loop.first %} al-button--primary{% endif %}" href="{{ <zt.url path={action.url} /> | safe }}">{{ action.name }}</a>
+      {%- endfor %}
+      {%- if x.pdf is defined %}
+      {%- if current.colocated_path and not x.pdf is starting_with(pat="http") and not x.pdf is starting_with(pat="/") %}{% set pdf = current.permalink ~ x.pdf %}{% else %}{% set pdf = <zt.url path={x.pdf} /> %}{% endif %}
+      <a class="al-button{% if actions | length == 0 %} al-button--primary{% endif %}" href="{{ pdf | safe }}" download>{{ <zt.icon name="file" /> }}{{ t.resume_pdf }}</a>
+      {%- endif %}
+    </div>
+    {%- endif %}
+    {%- set links = x.links | default(value=[]) %}
+    {%- if links | length > 0 %}
+    <ul class="al-cluster zt-blocks-head__links" role="list">
+      {%- for link in links %}
+      <li><a class="al-link" href="{{ <zt.url path={link.url} /> | safe }}">{% if link.icon is defined %}{{ <zt.icon name={link.icon} /> }}{% endif %}{{ link.name }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</header>
