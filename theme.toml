@@ -28,6 +28,11 @@ rtl_languages = ["ar", "fa", "he", "ur", "ps", "ckb", "sd", "ug", "yi", "dv"]
 #   [[extra.menu.en]]
 #   name = "Blog"
 #   url = "@/blog/_index.md"
+# An item with `items` in place of a url is a group: a button that opens
+# its links (each with an optional description).
+#   [[extra.menu.en]]
+#   name = "Examples"
+#   items = [{ name = "Landing page", url = "@/landing.md", description = "A hero, then sections" }]
 [extra.menu]
 
 # Each language named in itself, for the language link ("العربية", "English").

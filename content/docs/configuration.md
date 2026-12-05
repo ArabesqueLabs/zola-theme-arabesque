@@ -34,6 +34,19 @@ name = "Subscribe"
 url = "@/subscribe.md"
 ```
 
+A menu item with `items` in place of a `url` is a group. In the bar, it's a button that opens its links below it; in the folded menu, its name sits over them. Each link can have a line about it, shown in the bar.
+
+```toml
+[[extra.menu.en]]
+name = "Examples"
+items = [
+  { name = "Landing page", url = "@/landing.md", description = "A hero, then sections" },
+  { name = "Projects", url = "@/projects/_index.md", description = "A section's pages as cards" },
+]
+```
+
+It opens and closes without a script, and Escape or a click outside closes it. The script only keeps the button's state for screen readers, and places the list in browsers that can't anchor it in CSS.
+
 ## The home page
 
 The home page is your `content/_index.md`. Its hero comes from `[extra.hero]` in that file's front matter, and its content follows the hero.

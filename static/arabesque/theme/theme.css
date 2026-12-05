@@ -45,6 +45,26 @@ main:focus { outline: none; }
 .al-footer__links { align-items: center; }
 .zt-footer-icon { display: inline-flex; align-items: center; justify-content: center; min-block-size: var(--al-size-target-min); min-inline-size: var(--al-size-target-min); }
 
+/* ---- groups in the header's menu ------------------------------------------------------------ */
+
+/* In the bar: a button that looks like the links beside it, and opens its
+   links in a popover below it (anchored, where the browser can; the script
+   places it where it can't). Folded: the group's name over its links. */
+.zt-menu-group__toggle { all: unset; display: inline-flex; align-items: center; gap: var(--al-space-1); color: var(--al-color-text-muted); cursor: pointer; transition: color var(--al-duration-fast) var(--al-ease-standard); }
+.zt-menu-group__toggle:hover, .zt-menu-group__toggle--here, .zt-menu-group:has(:popover-open) .zt-menu-group__toggle { color: var(--al-color-text); }
+.zt-menu-group__toggle:focus-visible { outline: var(--al-border-focus) solid var(--al-color-focus); outline-offset: 4px; border-radius: var(--al-radius-sm); }
+.zt-menu-group__toggle--here { text-decoration: underline; text-decoration-color: var(--al-color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.45em; }
+.zt-menu-group__toggle .al-icon { transition: rotate var(--al-duration-fast) var(--al-ease-standard); }
+.zt-menu-group:has(:popover-open) .zt-menu-group__toggle .al-icon { rotate: 180deg; }
+.zt-menu-group__menu { min-inline-size: 16rem; margin-block-start: var(--al-space-2); position-area: block-end span-inline-end; position-try-fallbacks: flip-inline; }
+.zt-menu-group__menu ul { display: block; }
+.zt-menu-group__menu .al-menu__item { color: var(--al-color-text); text-decoration: none; }
+.zt-menu-group__menu .al-menu__item[aria-current] { color: var(--al-color-accent); text-decoration: none; }
+.zt-menu-group__menu .al-menu__item[aria-current] .al-menu__description { color: var(--al-color-text-muted); }
+.zt-menu-group__name { margin: 0; padding-block: var(--al-space-5) var(--al-space-1); font-size: var(--al-text-sm); color: var(--al-color-text-muted); }
+.al-site-header__menu .zt-menu-group ul { padding-inline-start: var(--al-space-4); }
+@media (forced-colors: active) { .zt-menu-group__toggle--here { text-decoration-color: CanvasText; } }
+
 /* ---- the home page's hero (as the system's studio template) ------------------------------ */
 
 .zt-hero { border-block-end: var(--al-border-hairline) solid var(--al-color-line); }

@@ -58,6 +58,11 @@ rtl_languages = ["ar", "fa", "he", "ur", "ps", "ckb", "sd", "ug", "yi", "dv"]
 #   [[extra.menu.en]]
 #   name = "Blog"
 #   url = "@/blog/_index.md"
+# An item with `items` in place of a url is a group: a button that opens
+# its links (each with an optional description).
+#   [[extra.menu.en]]
+#   name = "Examples"
+#   items = [{ name = "Landing page", url = "@/landing.md", description = "A hero, then sections" }]
 [extra.menu]
 
 # Each language named in itself, for the language link ("العربية", "English").
@@ -341,13 +346,15 @@ url = "@/about.md"
 name = "Blog"
 url = "@/blog/_index.md"
 
+# A group: a button in the bar that opens its links (each with an optional
+# description), and, in the folded menu, its name over them.
 [[extra.menu.en]]
-name = "Projects"
-url = "@/projects/_index.md"
-
-[[extra.menu.en]]
-name = "Components"
-url = "@/docs/components.md"
+name = "Examples"
+items = [
+  { name = "Landing page", url = "@/landing.md", description = "A hero, then sections from front matter" },
+  { name = "Projects", url = "@/projects/_index.md", description = "A section's pages as cards" },
+  { name = "Archive", url = "@/archive.md", description = "Every post, by year" },
+]
 
 [[extra.menu.en]]
 name = "Docs"
@@ -362,12 +369,12 @@ name = "المدونة"
 url = "@/blog/_index.md"
 
 [[extra.menu.ar]]
-name = "المشاريع"
-url = "@/projects/_index.md"
-
-[[extra.menu.ar]]
-name = "المكوّنات"
-url = "@/docs/components.md"
+name = "أمثلة"
+items = [
+  { name = "صفحة هبوط", url = "@/landing.md", description = "واجهة، ثم أقسام من البيانات الأمامية" },
+  { name = "المشاريع", url = "@/projects/_index.md", description = "صفحات القسم على هيئة بطاقات" },
+  { name = "الأرشيف", url = "@/archive.md", description = "كل المقالات، حسب السنة" },
+]
 
 [[extra.menu.ar]]
 name = "الدليل"
