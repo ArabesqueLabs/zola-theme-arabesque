@@ -12,6 +12,10 @@ A page in Arabic isn't a page in English turned around. Some things mirror, and 
 
 The layout: the header's title moves to the right, its tools to the left; "On this page" sits on the right; Previous is on the right and Next on the left. Arrows and chevrons point the way the text reads.
 
+{{ <figure src="/screenshots/post-light.webp" alt="A post in English, left to right." caption="In English: \"On this page\" on the left." width={1200} height={750} /> }}
+
+{{ <figure src="/screenshots/post-light-ar.webp" alt="The same post in Arabic, right to left." caption="In Arabic: the same page, mirrored." width={1200} height={750} /> }}
+
 ## What doesn't
 
 Numbers, code, the pattern and anything with a fixed direction of its own. A number inside an Arabic sentence is isolated, so its digits stay in order: the theme puts dates, counts and reading times in `<bdi>`.

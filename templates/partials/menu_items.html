@@ -1,16 +1,56 @@
-{#- The header's links, in the bar and in the folded menu. The current page
-    is aria-current="page"; else the closest section it's inside of (the
-    longest link the address starts with), "true". -#}
+{#- The header's links, in the bar (menu_place = "bar") and in the folded
+    menu ("fold"). The current page is aria-current="page"; else the closest
+    section it's inside of (the longest link the address starts with),
+    "true". An item with `items` instead of a `url` is a group: in the bar,
+    a button that opens its links in a popover; folded, its name over them.
+      [[extra.menu.en]]
+      name = "Examples"
+      items = [
+        { name = "Landing page", url = "@/landing.md", description = "A hero, then blocks" },
+      ] -#}
 {%- set_global closest = "" -%}
 {%- if current_url is defined -%}
 {%- for item in menu -%}
-{%- set href = <zt.url path={item.url} /> -%}
+{%- for link in item.items | default(value=[item]) -%}
+{%- if link.url is defined -%}
+{%- set href = <zt.url path={link.url} /> -%}
 {%- if href != home_url and current_url is starting_with(pat=href) and href | length > closest | length %}{% set_global closest = href %}{% endif -%}
+{%- endif -%}
+{%- endfor -%}
 {%- endfor -%}
 {%- endif -%}
 {%- for item in menu -%}
+{%- if item.items is defined -%}
+{%- set_global here = false -%}
+{%- for link in item.items -%}
+{%- set href = <zt.url path={link.url} /> -%}
+{%- if href == closest or (current_url is defined and current_url == href) %}{% set_global here = true %}{% endif -%}
+{%- endfor -%}
+{%- set id = "zt-menu-" ~ menu_place ~ "-" ~ loop.index -%}
+<li class="zt-menu-group">
+  {%- if menu_place == "bar" %}
+  <button type="button" class="zt-menu-group__toggle{% if here %} zt-menu-group__toggle--here{% endif %}" popovertarget="{{ id }}" aria-expanded="false" style="anchor-name: --{{ id }}">{{ item.name }}{{ <zt.icon name="chevron-down" class="al-icon--sm" /> }}</button>
+  <div class="al-menu zt-menu-group__menu" id="{{ id }}" popover style="position-anchor: --{{ id }}">
+  {%- else %}
+  <p class="zt-menu-group__name" id="{{ id }}">{{ item.name }}</p>
+  {%- endif %}
+    <ul{% if menu_place == "fold" %} aria-labelledby="{{ id }}"{% endif %}>
+      {%- for link in item.items %}
+      {%- set href = <zt.url path={link.url} /> %}
+      <li><a {% if menu_place == "bar" %}class="al-menu__item{% if link.description is defined %} al-menu__item--described{% endif %}" {% endif %}href="{{ href | safe }}"
+        {%- if current_url is defined and current_url == href %} aria-current="page"
+        {%- elif href == closest %} aria-current="true"{% endif %}>
+        {%- if menu_place == "bar" and link.description is defined %}<span>{{ link.name }}</span><span class="al-menu__description">{{ link.description }}</span>{% else %}{{ link.name }}{% endif %}</a></li>
+      {%- endfor %}
+    </ul>
+  {%- if menu_place == "bar" %}
+  </div>
+  {%- endif %}
+</li>
+{%- else -%}
 {%- set href = <zt.url path={item.url} /> -%}
 <li><a href="{{ href | safe }}"
   {%- if current_url is defined and current_url == href %} aria-current="page"
   {%- elif href == closest %} aria-current="true"{% endif %}>{{ item.name }}</a></li>
+{%- endif -%}
 {%- endfor -%}

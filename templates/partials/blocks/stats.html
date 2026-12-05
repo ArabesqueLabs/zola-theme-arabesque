@@ -1,0 +1,13 @@
+{#- Figures, two to four (the system's stats):
+      items = [
+        { value = "42", label = "Components", note = "and growing" },
+      ] -#}
+<div class="al-stats zt-stats">
+  {%- for item in block.items | default(value=[]) %}
+  <div class="al-stat">
+    <span class="al-stat__label">{{ item.label }}</span>
+    <span class="al-stat__value"><bdi>{{ item.value }}</bdi></span>
+    {%- if item.note is defined %}<span class="al-stat__note">{{ item.note }}</span>{% endif %}
+  </div>
+  {%- endfor %}
+</div>

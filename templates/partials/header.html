@@ -19,6 +19,7 @@
       <a class="al-button al-button--icon al-button--quiet zt-search-link" href="{{ search_url | safe }}" aria-label="{{ t.search }}" title="{{ t.search }}"{% if current_url is defined and current_url == search_url %} aria-current="page"{% endif %}>{{ <zt.icon name="search" /> }}</a>
       {%- endif %}
       {%- if menu | length > 0 %}
+      {%- set menu_place = "bar" %}
       <nav class="al-site-header__nav" aria-label="{{ t.sections }}"><ul>{% include "partials/menu_items.html" %}</ul></nav>
       {%- endif %}
       <div class="al-site-header__tools">
@@ -44,6 +45,7 @@
   </div>
   {%- if menu | length > 0 or has_extras %}
   <nav class="al-page al-site-header__menu" id="site-menu" aria-label="{{ t.sections }}" hidden>
+    {%- set menu_place = "fold" %}
     {%- if menu | length > 0 %}<ul>{% include "partials/menu_items.html" %}</ul>{% endif %}
     {%- if has_extras %}<div class="al-site-header__menu-tools">{% include "partials/header_extras.html" %}</div>{% endif %}
   </nav>
