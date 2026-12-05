@@ -300,8 +300,45 @@ function initMenuGroups() {
   }
 }
 
+// Footnotes, with a way back to where each is cited. Zola's bottom
+// footnotes (bottom_footnotes = true) link back with a bare "↩": these
+// become the system's arrow, named for what they do, and numbered when a
+// note is cited more than once. Zola's inline footnotes have no way back:
+// each citation gets an id, and its note a link back to it.
+function linkFootnotes() {
+  const back = (href, n) => {
+    const a = document.createElement("a");
+    a.className = "zt-footnote-back";
+    a.href = href;
+    a.setAttribute("aria-label", n ? say("footnote_back_n", "Back to the text, %n").replace("%n", n) : say("footnote_back", "Back to the text"));
+    a.append(icon("arrow-up", "al-icon--sm"));
+    if (n) a.append(Object.assign(document.createElement("sup"), { textContent: n }));
+    return a;
+  };
+  for (const note of document.querySelectorAll(".footnotes-list > li")) {
+    const links = [...note.querySelectorAll('a[href*="#fr-"]')];
+    links.forEach((a, i) => a.replaceWith(back(a.getAttribute("href"), links.length > 1 ? i + 1 : 0)));
+  }
+  const cited = new Map();
+  for (const ref of document.querySelectorAll(".footnote-reference:not([id])")) {
+    const href = ref.querySelector('a[href^="#"]')?.getAttribute("href");
+    if (!href) continue;
+    const id = decodeURIComponent(href.slice(1));
+    if (!cited.has(id)) cited.set(id, []);
+    ref.id = `zt-cite-${id}-${cited.get(id).length + 1}`;
+    cited.get(id).push(ref.id);
+  }
+  for (const [id, refs] of cited) {
+    const note = document.getElementById(id);
+    if (!note?.classList.contains("footnote-definition")) continue;
+    const end = note.querySelector(":scope > :last-child") || note;
+    refs.forEach((ref, i) => end.append(" ", back(`#${ref}`, refs.length > 1 ? i + 1 : 0)));
+  }
+}
+
 initSiteHeaders();
 initMenuGroups();
+linkFootnotes();
 initThemeToggle();
 labelTasks();
 initMermaid();

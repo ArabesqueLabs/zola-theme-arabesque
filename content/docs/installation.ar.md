@@ -18,6 +18,9 @@ weight = 1
 ```toml
 theme = "arabesque"
 
+[markdown]
+bottom_footnotes = true
+
 [markdown.highlighting]
 light_theme = "arabesque-light"
 dark_theme = "arabesque-dark"
@@ -26,7 +29,7 @@ add_color_scheme = false
 ```
 {% </code> %}
 
-يلوّن الجزء الثاني الشيفرة بألوان نظام التصميم، في المظهرين الفاتح والداكن، كما يختار زر المظهر (ويترك `add_color_scheme = false` ذلك للقالب). ودونه، يلوّن نص القالب البرمجي بنفسه اللغات التي يعرفها (HTML وCSS وJavaScript وJSON والصدفة).
+يجمع `bottom_footnotes` الحواشي في أسفل الصفحة، ولكل منها رابط يعود إلى حيث ذُكرت؛ ودونه، يضيف نص القالب البرمجي هذه الروابط. (وإن كان في `config.toml` جدول `[markdown]` أصلًا، فأضف السطر إليه.) ويلوّن الجزء الأخير الشيفرة بألوان نظام التصميم، في المظهرين الفاتح والداكن، كما يختار زر المظهر (ويترك `add_color_scheme = false` ذلك للقالب). ودونه، يلوّن نص القالب البرمجي بنفسه اللغات التي يعرفها (HTML وCSS وJavaScript وJSON والصدفة).
 
 ## شاهده يعمل
 

@@ -83,6 +83,10 @@ source = "https://github.com/me/lantern"   # a GitHub address gets GitHub's mark
 
 A project with no picture shows its title's first letter on the quiet pattern. On its own page, the year and links sit under the title, with the picture below them; the page's content follows, as on any page. The links' words are `project_website` and `project_source` in `[extra.i18n.<lang>]`.
 
+## Footnotes
+
+A footnote is written `[^1]` where it's cited, and `[^1]: The note.` anywhere below. With `bottom_footnotes = true` under `[markdown]` in `config.toml`, the notes gather at the foot of the page, numbered, each with a link back to where it's cited; a note cited twice has a link back to each. Without it, the notes stay where they're written, and the theme's script adds the links back.
+
 ## Code
 
 Code blocks become the system's code block, with a copy button and their language in the bar. Mark the lines that matter with `hl_lines`:

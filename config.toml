@@ -18,6 +18,8 @@ taxonomies = [
 
 [markdown]
 smart_punctuation = true
+# Footnotes at the foot of the page, each with a link back to where it's cited.
+bottom_footnotes = true
 external_links_no_referrer = true
 
 # Code in the system's syntax colours, light and dark, following the theme
@@ -259,6 +261,8 @@ instagram_view = "See this post on Instagram"
 instagram = "Instagram post"
 project_website = "Website"
 project_source = "Source"
+footnote_back = "Back to the text"
+footnote_back_n = "Back to the text, %n"
 
 [extra.i18n.ar]
 skip = "انتقل إلى المحتوى"
@@ -335,6 +339,8 @@ instagram_view = "اعرض هذا المنشور على Instagram"
 instagram = "منشور على Instagram"
 project_website = "الموقع"
 project_source = "الشيفرة المصدرية"
+footnote_back = "العودة إلى النص"
+footnote_back_n = "العودة إلى النص، %n"
 
 # The demo's menu and footer links.
 

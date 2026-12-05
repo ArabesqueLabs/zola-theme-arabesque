@@ -269,6 +269,15 @@ main:focus { outline: none; }
 .zt-prose :not(.footnote-definition) + .footnote-definition { margin-block-start: var(--al-space-12); padding-block-start: var(--al-space-4); border-block-start: var(--al-border-hairline) solid var(--al-color-line); }
 .zt-prose .footnote-definition > p { margin: 0; }
 .zt-prose .footnote-definition-label { font-variant-numeric: tabular-nums; }
+/* Zola's bottom footnotes (bottom_footnotes = true): a numbered list after a hairline. */
+.zt-prose .footnotes { margin-block-start: var(--al-space-12); padding-block-start: var(--al-space-4); border-block-start: var(--al-border-hairline) solid var(--al-color-line); font-size: var(--al-text-sm); color: var(--al-color-text-muted); }
+.zt-prose .footnotes-list { margin: 0; padding-inline-start: 1.5em; }
+.zt-prose .footnotes-list > li + li { margin-block-start: var(--al-space-2); }
+.zt-prose .footnotes-list p { margin: 0; }
+/* The way back to where a note is cited, and where it lands, marked. */
+.zt-footnote-back { display: inline-flex; align-items: baseline; margin-inline-start: var(--al-space-1); text-decoration: none; }
+.zt-footnote-back .al-icon { align-self: center; }
+.zt-prose :is(.footnote-reference, .footnotes-list > li, .footnote-definition):target { background: var(--al-color-accent-wash); border-radius: var(--al-radius-sm); }
 
 /* Inline HTML that Markdown has no syntax for: keys as the system's,
    a highlight in the accent's wash, a raised or lowered figure that
