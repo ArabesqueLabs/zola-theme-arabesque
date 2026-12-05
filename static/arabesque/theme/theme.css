@@ -351,6 +351,24 @@ main:focus { outline: none; }
    (The duration is !important in a layer; the property isn't, so this wins.) */
 .zt-mermaid *, [id^="dzt-mermaid"], [id^="dzt-mermaid"] * { transition-property: none !important; }
 
+/* ---- blocks: the sections of a landing page (partials/blocks/) ------------------------------ */
+
+.zt-block .al-section__lede { max-inline-size: 44ch; }
+/* Features: an icon in the accent's wash, a title, a line or two. No boxes. */
+.zt-features { --al-grid-min: 14rem; --al-grid-gap: var(--al-space-8); margin: 0; padding: 0; list-style: none; }
+.zt-feature { display: flex; flex-direction: column; gap: var(--al-space-2); }
+.zt-feature__icon { display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; margin-block-end: var(--al-space-2); border-radius: var(--al-radius-sm); background: var(--al-color-accent-wash); color: var(--al-color-accent); }
+.zt-feature__image { inline-size: 2.5rem; block-size: 2.5rem; margin-block-end: var(--al-space-2); object-fit: contain; }
+.zt-feature__title { margin: 0; font-size: var(--al-text-lg); font-weight: var(--al-weight-medium); letter-spacing: var(--al-tracking-none); }
+.zt-feature__title a { color: inherit; }
+.zt-feature__text { margin: 0; color: var(--al-color-text-muted); }
+@media (forced-colors: active) { .zt-feature__icon { border: 1px solid CanvasText; } }
+.zt-testimonials { --al-grid-min: 18rem; }
+.zt-logos a { color: inherit; text-decoration: none; }
+.zt-faq { max-inline-size: var(--al-size-measure); }
+.zt-faq .al-disclosure__body > * { margin: 0; }
+.zt-faq .al-disclosure__body > * + * { margin-block-start: 1em; }
+
 /* ---- search ------------------------------------------------------------------------------ */
 
 .zt-search { display: flex; flex-direction: column; gap: var(--al-space-2); max-inline-size: 36rem; }

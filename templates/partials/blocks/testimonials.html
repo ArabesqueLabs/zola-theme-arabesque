@@ -1,0 +1,19 @@
+{#- What people said, in their words, as many to a row as fit:
+      items = [
+        { text = "It's the first theme where the Arabic pages didn't feel like an afterthought.",
+          name = "Lina Haddad", role = "Designer, Example Ltd", image = "people/lina.jpg" },
+      ]
+    text is Markdown; image (a photo, in static/ or an address) is optional. -#}
+<div class="al-grid zt-testimonials">
+  {%- for item in block.items | default(value=[]) %}
+  <figure class="al-quote zt-quote">
+    <blockquote>{{ item.text | markdown | safe }}</blockquote>
+    {%- if item.name is defined %}
+    <figcaption class="al-quote__by">
+      {%- if item.image is defined %}<img class="al-avatar" src="{{ <zt.url path={item.image} /> | safe }}" alt="" loading="lazy">{% endif %}
+      <span><span class="al-quote__name">{{ item.name }}</span>{% if item.role is defined %}<span class="al-quote__role">{{ item.role }}</span>{% endif %}</span>
+    </figcaption>
+    {%- endif %}
+  </figure>
+  {%- endfor %}
+</div>
