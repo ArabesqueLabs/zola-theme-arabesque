@@ -1,0 +1,36 @@
+{%- extends "base.html" -%}
+
+{#- A contact page, for a person or a company: a heading (with a status, and
+    actions such as a booking link), then blocks, in order. What it shows
+    depends on what's filled in:
+      +++
+      title = "Contact"
+      description = "We reply within a day."
+      template = "contact.html"
+
+      [extra]
+      status = { text = "Taking new orders", tone = "success" }
+      actions = [{ name = "Book a call", url = "https://cal.com/you" }]
+
+      [[extra.blocks]]
+      type = "facts"          # ways to reach you
+      items = [{ label = "Email", value = "hello@example.com", url = "mailto:hello@example.com" }]
+
+      [[extra.blocks]]
+      type = "form"           # sent where [extra.forms] says
+      fields = [{ name = "message", label = "Message", type = "textarea" }]
+
+      [[extra.blocks]]
+      type = "offices"        # addresses, hours and maps
+      +++
+    For a page or a section. The heading's keys are in
+    partials/blocks_head.html, the blocks' in partials/blocks/. -#}
+
+{%- block main %}
+<div class="al-page zt-main zt-blocks-page">
+  {%- include "partials/blocks_head.html" %}
+</div>
+{%- set content = current.content %}
+{%- set blocks = current.extra.blocks | default(value=[{"type": "content"}]) %}
+{%- include "partials/blocks.html" %}
+{%- endblock main %}

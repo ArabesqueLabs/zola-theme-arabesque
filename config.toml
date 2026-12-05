@@ -18,6 +18,8 @@ taxonomies = [
 
 [markdown]
 smart_punctuation = true
+# Footnotes at the foot of the page, each with a link back to where it's cited.
+bottom_footnotes = true
 external_links_no_referrer = true
 
 # Code in the system's syntax colours, light and dark, following the theme
@@ -58,6 +60,11 @@ rtl_languages = ["ar", "fa", "he", "ur", "ps", "ckb", "sd", "ug", "yi", "dv"]
 #   [[extra.menu.en]]
 #   name = "Blog"
 #   url = "@/blog/_index.md"
+# An item with `items` in place of a url is a group: a button that opens
+# its links (each with an optional description).
+#   [[extra.menu.en]]
+#   name = "Examples"
+#   items = [{ name = "Landing page", url = "@/landing.md", description = "A hero, then sections" }]
 [extra.menu]
 
 # Each language named in itself, for the language link ("العربية", "English").
@@ -115,6 +122,20 @@ back_to_top_after = 0.5
 # and `[search] index_format = "fuse_json"` in config.toml.
 page = "@/search.md"
 
+[extra.forms]
+# Where forms send what people write (a form block, as on a contact page):
+# a form service's address (Formspree, Basin, Getform…), or a page in this
+# site; "" for none. A form block can name its own `action` instead.
+# The demo has no form service: it sends to its own thank-you page.
+action = "@/thanks.md"
+# "post" for a form service; "get" sends the answers in the address.
+method = "get"
+# Mark forms for Netlify Forms, which needs no action (data-netlify).
+netlify = false
+# A field people leave empty and bots fill in, hidden, so a service can tell
+# them apart: "_gotcha" (Formspree), "bot-field" (Netlify), or "" for none.
+honeypot = "_gotcha"
+
 [extra.social]
 # Tags that describe each page to the sites and apps that preview links:
 # Open Graph (Facebook, LinkedIn, Slack, Discord, Mastodon…), X's cards, and
@@ -124,8 +145,9 @@ enabled = true
 # The image shown with a link to a page that has none of its own (`image`
 # under a page's [extra]): a path in static/ or an address, best at
 # 1200×630; "" for none. A page's own alt text is `image_alt` beside `image`.
-# A local image's size goes in the tags, one wider than 1200 pixels is
-# scaled down to that width, and one that isn't there is left out.
+# A local image's size goes in the tags, and one wider than 1200 pixels
+# is scaled down to that width. A page's image that isn't there gives way
+# to this one; this one, if it isn't there, is left out.
 image = ""
 # What the image shows, for people who can't see it.
 image_alt = ""
@@ -142,7 +164,8 @@ schema_org = true
 # named by `extra.author`, then `author`, then the site's title.
 publisher_type = "Organization"
 # Your profiles elsewhere, for schema.org's sameAs, and as rel="me" links
-# (a profile that links back to the site can then show it as verified):
+# (a profile that links back to the site can then show it as verified;
+# these stay with enabled = false):
 #   same_as = ["https://github.com/you", "https://example.social/@you"]
 same_as = ["https://github.com/ArabesqueLabs"]
 
@@ -252,6 +275,29 @@ instagram_view = "See this post on Instagram"
 instagram = "Instagram post"
 project_website = "Website"
 project_source = "Source"
+# Pricing, forms, maps and the résumé.
+monthly = "Monthly"
+yearly = "Yearly"
+billing = "Billing"
+per_month = "/ month"
+per_year = "/ year"
+recommended = "Recommended"
+optional = "(optional)"
+send = "Send"
+form_problem = "There is a problem"
+form_error = "Error:"
+form_required = "Enter %label"
+form_choose = "Select %label"
+form_email = "Enter an email address in the correct format, like name@example.com"
+map_show = "Show the map"
+map_open = "Open in OpenStreetMap"
+map_title = "Map of %name"
+resume_pdf = "Download as PDF"
+office_hours = "Hours"
+phone = "Phone"
+email = "Email"
+footnote_back = "Back to the text"
+footnote_back_n = "Back to the text, %n"
 
 [extra.i18n.ar]
 skip = "انتقل إلى المحتوى"
@@ -328,6 +374,29 @@ instagram_view = "اعرض هذا المنشور على Instagram"
 instagram = "منشور على Instagram"
 project_website = "الموقع"
 project_source = "الشيفرة المصدرية"
+# التسعير، والنماذج، والخرائط، والسيرة الذاتية.
+monthly = "شهريًا"
+yearly = "سنويًا"
+billing = "الفوترة"
+per_month = "/ شهر"
+per_year = "/ سنة"
+recommended = "موصى به"
+optional = "(اختياري)"
+send = "أرسل"
+form_problem = "هناك مشكلة"
+form_error = "خطأ:"
+form_required = "أدخل %label"
+form_choose = "اختر %label"
+form_email = "أدخل عنوان بريد إلكتروني بالصيغة الصحيحة، مثل name@example.com"
+map_show = "اعرض الخريطة"
+map_open = "افتح في OpenStreetMap"
+map_title = "خريطة %name"
+resume_pdf = "نزّل بصيغة PDF"
+office_hours = "الساعات"
+phone = "الهاتف"
+email = "البريد الإلكتروني"
+footnote_back = "العودة إلى النص"
+footnote_back_n = "العودة إلى النص، %n"
 
 # The demo's menu and footer links.
 
@@ -339,13 +408,17 @@ url = "@/about.md"
 name = "Blog"
 url = "@/blog/_index.md"
 
+# A group: a button in the bar that opens its links (each with an optional
+# description), and, in the folded menu, its name over them.
 [[extra.menu.en]]
-name = "Projects"
-url = "@/projects/_index.md"
-
-[[extra.menu.en]]
-name = "Components"
-url = "@/docs/components.md"
+name = "Examples"
+items = [
+  { name = "Landing page", url = "@/landing.md", description = "A hero, then sections from front matter" },
+  { name = "Contact page", url = "@/contact.md", description = "Ways to reach you, a form and offices" },
+  { name = "Résumé", url = "@/resume/index.md", description = "A timeline, skills, and a PDF" },
+  { name = "Projects", url = "@/projects/_index.md", description = "A section's pages as cards" },
+  { name = "Archive", url = "@/archive.md", description = "Every post, by year" },
+]
 
 [[extra.menu.en]]
 name = "Docs"
@@ -360,12 +433,14 @@ name = "المدونة"
 url = "@/blog/_index.md"
 
 [[extra.menu.ar]]
-name = "المشاريع"
-url = "@/projects/_index.md"
-
-[[extra.menu.ar]]
-name = "المكوّنات"
-url = "@/docs/components.md"
+name = "أمثلة"
+items = [
+  { name = "صفحة هبوط", url = "@/landing.md", description = "واجهة، ثم أقسام من البيانات الأمامية" },
+  { name = "صفحة تواصل", url = "@/contact.md", description = "طرق التواصل، ونموذج، ومكاتب" },
+  { name = "سيرة ذاتية", url = "@/resume/index.md", description = "خط زمني، ومهارات، وملف PDF" },
+  { name = "المشاريع", url = "@/projects/_index.md", description = "صفحات القسم على هيئة بطاقات" },
+  { name = "الأرشيف", url = "@/archive.md", description = "كل المقالات، حسب السنة" },
+]
 
 [[extra.menu.ar]]
 name = "الدليل"

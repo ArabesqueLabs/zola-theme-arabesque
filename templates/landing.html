@@ -1,0 +1,38 @@
+{%- extends "base.html" -%}
+
+{#- A landing page: a hero, as the home page's, then blocks, in order.
+    For a page or a section:
+      +++
+      title = "Souk"
+      description = "The hero's lede, when it has none of its own."
+      template = "landing.html"
+
+      [extra.hero]            # eyebrow, title, lede, actions, links, image…
+      actions = [{ name = "Start free", url = "/signup/" }]
+
+      [[extra.blocks]]
+      type = "features"
+      title = "Why Souk"
+      items = [{ icon = "language", title = "Bilingual", text = "Both directions." }]
+
+      [[extra.blocks]]
+      type = "content"        # the Markdown below the +++
+      +++
+    The blocks, and what each takes, are in partials/blocks.html. With no
+    blocks, the page's Markdown follows the hero. [extra.hero] takes the
+    same keys as the home page's, and pattern = false for a plain one. -#}
+
+{%- block top -%}
+{%- set hero = current.extra.hero | default(value={}) -%}
+{%- set title = current.title or config.title -%}
+{%- set lede = current.description or "" -%}
+{%- set pattern = hero.pattern | default(value=config.extra.home.pattern) -%}
+{%- set animate = hero.animate | default(value=config.extra.home.animate) -%}
+{%- include "partials/hero.html" -%}
+{%- endblock top -%}
+
+{%- block main %}
+{%- set content = current.content -%}
+{%- set blocks = current.extra.blocks | default(value=[{"type": "content"}]) -%}
+{%- include "partials/blocks.html" -%}
+{%- endblock main %}
