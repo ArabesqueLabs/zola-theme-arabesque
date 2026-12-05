@@ -41,33 +41,47 @@
   {%- endfor %}
   {%- endif %}
   {%- set social = config.extra.social %}
+  {#- Your profiles elsewhere, as rel="me": a profile that links back to the
+      site can then show that link as verified (Mastodon does). It proves the
+      profiles are yours, so it's there with the other tags off too. #}
+  {%- for profile in social.same_as | default(value=[]) %}
+  <link rel="me" href="{{ profile }}">
+  {%- endfor %}
   {%- if social.enabled %}
   {#- Open Graph (Facebook, LinkedIn, Slack, Mastodon and most others),
       X's cards, and schema.org: from the page, then [extra.social]. #}
-  {%- set image = social.image -%}
-  {%- set image_alt = social.image_alt -%}
-  {%- if current is defined and current.extra.image %}{% set image = current.extra.image %}{% set image_alt = current.extra.image_alt | default(value="") %}{% endif -%}
-  {%- set image_url = "" -%}
-  {%- if image %}
-  {%- if image is starting_with(pat="http") %}{% set image_url = image %}
-  {%- elif current is defined and current.extra.image and not image is starting_with(pat="/") %}{% set image_url = current.permalink ~ image %}
-  {%- else %}{% set image_url = get_url(path=image) %}{% endif %}
-  {#- A local image (beside the page, or in static/): its size goes in the tags,
-      and one wider than link previews show is scaled down to 1200 pixels wide,
-      keeping its proportions; a file that isn't there leaves the image out
-      rather than linking to nothing. An address or an SVG is used as it is. #}
-  {%- set image_width = 0 %}{% set image_height = 0 %}
-  {%- if not image is starting_with(pat="http") and not image is ending_with(pat=".svg") %}
-  {%- if current is defined and current.extra.image and current.colocated_path and not image is starting_with(pat="/") %}{% set image_path = current.colocated_path ~ image %}
-  {%- else %}{% set image_path = image %}{% endif %}
-  {%- set image_meta = get_image_metadata(path=image_path, allow_missing=true) %}
-  {%- if not image_meta %}{% set image_url = "" %}
-  {%- elif image_meta.width > 1200 and not image is ending_with(pat=".gif") %}
-  {%- set resized = resize_image(path=image_path, width=1200, op="fit_width", format="auto", quality=85) %}
-  {%- set image_url = resized.url %}{% set image_width = resized.width %}{% set image_height = resized.height %}
-  {%- else %}{% set image_width = image_meta.width %}{% set image_height = image_meta.height %}{% endif %}
+  {#- The page's image (`image` under its [extra]); if it isn't there, the
+      site's. One path gives both an image's address and its file: beside the
+      page when the page is a folder with its images (a bundle, or a
+      section's _index.md), else in static/ ("cover.png" or "/cover.png"),
+      else an address. A local image's size goes in the tags, and one wider
+      than link previews show is scaled down to 1200 pixels wide, keeping its
+      proportions; one that isn't there is passed over rather than linked.
+      An address or an SVG is used as it is. #}
+  {%- set site_image = {"src": social.image, "alt": social.image_alt, "own": false} -%}
+  {%- set images = [site_image] -%}
+  {%- if current is defined and current.extra.image %}{% set images = [{"src": current.extra.image, "alt": current.extra.image_alt | default(value=""), "own": true}, site_image] %}{% endif -%}
+  {%- set_global image_url = "" %}{% set_global image_alt = "" %}{% set_global image_width = 0 %}{% set_global image_height = 0 %}
+  {%- for candidate in images %}
+  {%- if image_url or not candidate.src %}{% continue %}{% endif %}
+  {%- set src = candidate.src %}
+  {%- if src is starting_with(pat="http") %}{% set_global image_url = src %}{% set_global image_alt = candidate.alt %}{% continue %}{% endif %}
+  {%- if candidate.own and current.colocated_path and not src is starting_with(pat="/") %}
+  {%- set path = current.colocated_path ~ src %}{% set url = current.permalink ~ src %}
+  {%- else %}
+  {%- set path = src %}{% set url = get_url(path=src) %}
   {%- endif %}
+  {%- if src is ending_with(pat=".svg") %}{% set_global image_url = url %}{% set_global image_alt = candidate.alt %}{% continue %}{% endif %}
+  {%- set meta = get_image_metadata(path=path, allow_missing=true) %}
+  {%- if not meta %}{% continue %}{% endif %}
+  {%- set_global image_alt = candidate.alt %}
+  {%- if meta.width > 1200 and not src is ending_with(pat=".gif") %}
+  {%- set resized = resize_image(path=path, width=1200, op="fit_width", format="auto", quality=85) %}
+  {%- set_global image_url = resized.url %}{% set_global image_width = resized.width %}{% set_global image_height = resized.height %}
+  {%- else %}
+  {%- set_global image_url = url %}{% set_global image_width = meta.width %}{% set_global image_height = meta.height %}
   {%- endif %}
+  {%- endfor %}
   {%- set is_home = current is defined and (current.path == "/" or current.path == "/" ~ lang ~ "/") %}
   {%- set is_post = page is defined and page.date %}
   <meta property="og:site_name" content="{{ config.title }}">
@@ -106,11 +120,6 @@
   {%- if social.fediverse_creator | default(value="") %}
   <meta name="fediverse:creator" content="{{ social.fediverse_creator }}">
   {%- endif %}
-  {#- Your profiles elsewhere, as rel="me": a profile that links back to the
-      site can then show that link as verified (Mastodon does). #}
-  {%- for profile in social.same_as | default(value=[]) %}
-  <link rel="me" href="{{ profile }}">
-  {%- endfor %}
   {%- if is_post %}
   <meta property="article:published_time" content="{{ page.date | date(format='%Y-%m-%dT%H:%M:%S%:z') }}">
   {%- if page.updated %}

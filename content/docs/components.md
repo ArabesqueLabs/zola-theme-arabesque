@@ -53,11 +53,21 @@ Their words.
 
 ## Stats and steps
 
-{{ <stats labels={["Templates", "Components", "Languages"]} values={["8", "19", "2"]} notes={["", "", "more with one table each"]} /> }}
+{{ <stats labels={["Templates", "Components", "Languages"]} values={["13", "20", "2"]} notes={["", "", "more with one table each"]} /> }}
 
 ```
-{% raw %}{{ <stats labels={["Templates", "Components"]} values={["8", "19"]} notes={["", ""]} /> }}{% endraw %}
+{% raw %}{{ <stats labels={["Templates", "Components"]} values={["13", "20"]} notes={["", ""]} /> }}{% endraw %}
 {% raw %}{{ <steps titles={["Discover", "Design"]} bodies={["Start with the problem.", "Then its shape."]} /> }}{% endraw %}
+```
+
+## Timeline
+
+What happened, in order, along a line: a career, a project's history, a release log. The same as the `timeline` block, for a page or a post.
+
+{{ <timeline times={["2022 to now", "2018 to 2022"]} titles={["Lead designer", "Product designer"]} places={["Souk, Cairo", "Example Ltd, London"]} bodies={["Led the design of a shop platform in two languages.", ""]} /> }}
+
+```
+{% raw %}{{ <timeline times={["2022 to now", "2018 to 2022"]} titles={["Lead designer", "Product designer"]} places={["Souk, Cairo", "Example Ltd"]} bodies={["Markdown.", ""]} /> }}{% endraw %}
 ```
 
 ## Buttons, badges and keys

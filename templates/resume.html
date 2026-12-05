@@ -1,0 +1,47 @@
+{%- extends "base.html" -%}
+
+{#- A résumé: a heading (a photo or initials, the name, a line about the
+    person, how to reach them, and a PDF to download), then blocks, in
+    order: a summary, experience and education as timelines, skills,
+    languages. It prints without the site's header and footer.
+      +++
+      title = "Lina Haddad"
+      description = "Designer, in Cairo. Interfaces in Arabic and English."
+      template = "resume.html"
+
+      [extra]
+      image = "lina.jpg"      # or initials = "LH"
+      pdf = "lina-haddad.pdf"
+      links = [{ name = "lina@example.com", url = "mailto:lina@example.com" }]
+
+      [[extra.blocks]]
+      type = "content"        # the summary: the Markdown below the +++
+
+      [[extra.blocks]]
+      type = "timeline"
+      title = "Experience"
+      items = [{ time = "2022 to now", title = "Lead designer", place = "Souk", current = true }]
+
+      [[extra.blocks]]
+      type = "skills"
+      title = "Skills"
+      items = [{ name = "Design", items = ["Interfaces", "Type"] }]
+
+      [[extra.blocks]]
+      type = "facts"
+      title = "Languages"
+      items = [{ label = "Arabic", value = "Native" }, { label = "English", value = "Fluent" }]
+      +++
+    The heading's keys are in partials/blocks_head.html, the blocks' in
+    partials/blocks/. -#}
+
+{%- block main %}
+<div class="al-page zt-main zt-blocks-page zt-resume">
+  {%- include "partials/blocks_head.html" %}
+</div>
+<div class="zt-resume">
+{%- set content = current.content %}
+{%- set blocks = current.extra.blocks | default(value=[{"type": "content"}]) %}
+{%- include "partials/blocks.html" %}
+</div>
+{%- endblock main %}

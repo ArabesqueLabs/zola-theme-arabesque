@@ -1,0 +1,17 @@
+{#- What someone can do, in groups, each a row of tags:
+      items = [
+        { name = "Design", items = ["Interfaces", "Type", "Design systems"] },
+        { name = "Code", items = ["HTML", "CSS", "Zola"] },
+      ] -#}
+<dl class="zt-skills">
+  {%- for group in block.items | default(value=[]) %}
+  <div class="zt-skills__group">
+    <dt class="zt-skills__name">{{ group.name }}</dt>
+    <dd><ul class="al-cluster zt-skills__list" role="list">
+      {%- for skill in group.items | default(value=[]) %}
+      <li class="al-tag">{{ skill }}</li>
+      {%- endfor %}
+    </ul></dd>
+  </div>
+  {%- endfor %}
+</dl>

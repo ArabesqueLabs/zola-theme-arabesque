@@ -26,6 +26,8 @@ Then write each page's translation beside it: `about.md` and `about.ar.md`. A pa
 
 A language in `extra.rtl_languages` (Arabic, Persian, Hebrew, Urdu and others) gets `dir="rtl"`. The layout mirrors, with logical properties only; arrows and chevrons turn; numbers, code and the pattern never do.
 
+{{ <figure src="/screenshots/post-light-ar.webp" alt="A post in Arabic: the header mirrored, \"On this page\" on the right, the text set right to left." caption="The same post in Arabic: the layout mirrors, the type follows the script." width={1200} height={750} /> }}
+
 The type follows the script: Arabic is set in IBM Plex Sans Arabic, Kufam and Amiri, a little larger and with more leading, never tracked or in capitals. A Latin word in an Arabic sentence keeps its own face.
 
 ## The theme's words

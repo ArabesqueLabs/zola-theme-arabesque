@@ -45,6 +45,26 @@ main:focus { outline: none; }
 .al-footer__links { align-items: center; }
 .zt-footer-icon { display: inline-flex; align-items: center; justify-content: center; min-block-size: var(--al-size-target-min); min-inline-size: var(--al-size-target-min); }
 
+/* ---- groups in the header's menu ------------------------------------------------------------ */
+
+/* In the bar: a button that looks like the links beside it, and opens its
+   links in a popover below it (anchored, where the browser can; the script
+   places it where it can't). Folded: the group's name over its links. */
+.zt-menu-group__toggle { all: unset; display: inline-flex; align-items: center; gap: var(--al-space-1); color: var(--al-color-text-muted); cursor: pointer; transition: color var(--al-duration-fast) var(--al-ease-standard); }
+.zt-menu-group__toggle:hover, .zt-menu-group__toggle--here, .zt-menu-group:has(:popover-open) .zt-menu-group__toggle { color: var(--al-color-text); }
+.zt-menu-group__toggle:focus-visible { outline: var(--al-border-focus) solid var(--al-color-focus); outline-offset: 4px; border-radius: var(--al-radius-sm); }
+.zt-menu-group__toggle--here { text-decoration: underline; text-decoration-color: var(--al-color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.45em; }
+.zt-menu-group__toggle .al-icon { transition: rotate var(--al-duration-fast) var(--al-ease-standard); }
+.zt-menu-group:has(:popover-open) .zt-menu-group__toggle .al-icon { rotate: 180deg; }
+.zt-menu-group__menu { min-inline-size: 16rem; margin-block-start: var(--al-space-2); position-area: block-end span-inline-end; position-try-fallbacks: flip-inline; }
+.zt-menu-group__menu ul { display: block; }
+.zt-menu-group__menu .al-menu__item { color: var(--al-color-text); text-decoration: none; }
+.zt-menu-group__menu .al-menu__item[aria-current] { color: var(--al-color-accent); text-decoration: none; }
+.zt-menu-group__menu .al-menu__item[aria-current] .al-menu__description { color: var(--al-color-text-muted); }
+.zt-menu-group__name { margin: 0; padding-block: var(--al-space-5) var(--al-space-1); font-size: var(--al-text-sm); color: var(--al-color-text-muted); }
+.al-site-header__menu .zt-menu-group ul { padding-inline-start: var(--al-space-4); }
+@media (forced-colors: active) { .zt-menu-group__toggle--here { text-decoration-color: CanvasText; } }
+
 /* ---- the home page's hero (as the system's studio template) ------------------------------ */
 
 .zt-hero { border-block-end: var(--al-border-hairline) solid var(--al-color-line); }
@@ -249,6 +269,15 @@ main:focus { outline: none; }
 .zt-prose :not(.footnote-definition) + .footnote-definition { margin-block-start: var(--al-space-12); padding-block-start: var(--al-space-4); border-block-start: var(--al-border-hairline) solid var(--al-color-line); }
 .zt-prose .footnote-definition > p { margin: 0; }
 .zt-prose .footnote-definition-label { font-variant-numeric: tabular-nums; }
+/* Zola's bottom footnotes (bottom_footnotes = true): a numbered list after a hairline. */
+.zt-prose .footnotes { margin-block-start: var(--al-space-12); padding-block-start: var(--al-space-4); border-block-start: var(--al-border-hairline) solid var(--al-color-line); font-size: var(--al-text-sm); color: var(--al-color-text-muted); }
+.zt-prose .footnotes-list { margin: 0; padding-inline-start: 1.5em; }
+.zt-prose .footnotes-list > li + li { margin-block-start: var(--al-space-2); }
+.zt-prose .footnotes-list p { margin: 0; }
+/* The way back to where a note is cited, and where it lands, marked. */
+.zt-footnote-back { display: inline-flex; align-items: baseline; margin-inline-start: var(--al-space-1); text-decoration: none; }
+.zt-footnote-back .al-icon { align-self: center; }
+.zt-prose :is(.footnote-reference, .footnotes-list > li, .footnote-definition):target { background: var(--al-color-accent-wash); border-radius: var(--al-radius-sm); }
 
 /* Inline HTML that Markdown has no syntax for: keys as the system's,
    a highlight in the accent's wash, a raised or lowered figure that
@@ -272,7 +301,7 @@ main:focus { outline: none; }
 .zt-details .al-disclosure__body > * + * { margin-block-start: 1em; }
 .zt-figure { display: flex; flex-direction: column; gap: var(--al-space-2); }
 .zt-figure figcaption { font-size: var(--al-text-sm); color: var(--al-color-text-muted); }
-.zt-figure img { margin-inline: auto; }
+.zt-figure img { margin-inline: auto; border: var(--al-border-hairline) solid var(--al-color-line); }
 .zt-cta { margin-block: var(--al-space-12); }
 .zt-prose .al-button + :is(.al-button, .al-link) { margin-inline-start: var(--al-space-4); }
 .zt-command { inline-size: fit-content; max-inline-size: 100%; }
@@ -350,6 +379,105 @@ main:focus { outline: none; }
    labels mid-transition, at no width. Nothing in a diagram transitions.
    (The duration is !important in a layer; the property isn't, so this wins.) */
 .zt-mermaid *, [id^="dzt-mermaid"], [id^="dzt-mermaid"] * { transition-property: none !important; }
+
+/* ---- blocks: the sections of a landing page (partials/blocks/) ------------------------------ */
+
+.zt-block .al-section__lede { max-inline-size: 44ch; }
+/* Features: an icon in the accent's wash, a title, a line or two. No boxes. */
+.zt-features { --al-grid-min: 14rem; --al-grid-gap: var(--al-space-8); margin: 0; padding: 0; list-style: none; }
+.zt-feature { display: flex; flex-direction: column; gap: var(--al-space-2); }
+.zt-feature__icon { display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; margin-block-end: var(--al-space-2); border-radius: var(--al-radius-sm); background: var(--al-color-accent-wash); color: var(--al-color-accent); }
+.zt-feature__image { inline-size: 2.5rem; block-size: 2.5rem; margin-block-end: var(--al-space-2); object-fit: contain; }
+.zt-feature__title { margin: 0; font-size: var(--al-text-lg); font-weight: var(--al-weight-medium); letter-spacing: var(--al-tracking-none); }
+.zt-feature__title a { color: inherit; }
+.zt-feature__text { margin: 0; color: var(--al-color-text-muted); }
+@media (forced-colors: active) { .zt-feature__icon { border: 1px solid CanvasText; } }
+.zt-testimonials { --al-grid-min: 18rem; }
+.zt-logos a { color: inherit; text-decoration: none; }
+.zt-faq { max-inline-size: var(--al-size-measure); }
+.zt-faq .al-disclosure__body > * { margin: 0; }
+.zt-faq .al-disclosure__body > * + * { margin-block-start: 1em; }
+
+/* Pricing: the switch above the plans; a card each, its price large, what
+   it includes with a check, and its button at the foot. The switch shows
+   one price or the other in CSS alone. */
+.zt-pricing { display: flex; flex-direction: column; gap: var(--al-space-6); }
+.zt-pricing__switch { --al-cluster-gap: var(--al-space-4); }
+.zt-pricing__plans { --al-grid-min: 16rem; margin: 0; padding: 0; list-style: none; align-items: stretch; }
+.zt-plan { gap: var(--al-space-5); }
+.zt-plan .al-card__header h3 { margin: 0; }
+.zt-plan__price { margin: 0; }
+.zt-plan__amount { font-family: var(--al-font-display); font-size: var(--al-text-3xl); line-height: var(--al-leading-tight); font-variant-numeric: tabular-nums; }
+.zt-plan__per { color: var(--al-color-text-muted); font-size: var(--al-text-sm); }
+/* A price in words ("Let's talk") reads quieter than a figure. */
+.zt-plan__amount--fixed { font-size: var(--al-text-2xl); }
+/* One plan's ribbon makes room above its name: every plan makes the same, so the rows line up. */
+.zt-pricing__plans:has(.al-ribbon) > .zt-plan { padding-block-start: var(--al-space-8); }
+.zt-plan--both .zt-plan__yearly, .zt-pricing:has(input[value="yearly"]:checked) .zt-plan--both .zt-plan__monthly { display: none; }
+.zt-pricing:has(input[value="yearly"]:checked) .zt-plan--both .zt-plan__yearly { display: inline; }
+.zt-plan__features { display: flex; flex-direction: column; gap: var(--al-space-2); margin: 0; padding: 0; list-style: none; }
+.zt-plan__features li { display: flex; gap: var(--al-space-2); align-items: baseline; }
+.zt-plan__features .al-icon { flex: none; align-self: center; color: var(--al-color-accent); }
+.zt-plan__action { margin-block-start: auto; justify-content: center; }
+.al-segmented > label:has(input:focus-visible) { outline: var(--al-border-focus) solid var(--al-color-focus); outline-offset: 2px; z-index: 1; }
+
+/* Team: a photo (or initials), the name, the role, a line, and links. */
+.zt-team { --al-grid-min: 15rem; --al-grid-gap: var(--al-space-8); margin: 0; padding: 0; list-style: none; }
+.zt-person { display: flex; flex-direction: column; gap: var(--al-space-3); }
+.zt-person__photo.al-avatar--xl { inline-size: 5rem; block-size: 5rem; font-size: var(--al-text-xl); }
+.zt-person__about { display: flex; flex-direction: column; gap: var(--al-space-1); }
+.zt-person__name { margin: 0; font-size: var(--al-text-lg); font-weight: var(--al-weight-medium); letter-spacing: var(--al-tracking-none); }
+.zt-person__role { margin: 0; font-size: var(--al-text-sm); color: var(--al-color-accent); }
+.zt-person__text { margin: 0; color: var(--al-color-text-muted); }
+.zt-person__links { margin: var(--al-space-1) 0 0; padding: 0; list-style: none; font-size: var(--al-text-sm); }
+
+/* Timeline, facts and skills keep to the reading width. */
+.zt-timeline, .zt-facts, .zt-skills, .zt-form { max-inline-size: var(--al-size-measure); }
+.zt-timeline__place { margin: 0; color: var(--al-color-text-muted); }
+.zt-timeline .al-timeline__body > * { margin: 0; }
+.zt-timeline .al-timeline__body > * + * { margin-block-start: var(--al-space-2); }
+.zt-skills { display: flex; flex-direction: column; gap: var(--al-space-5); margin: 0; }
+.zt-skills__name { margin-block-end: var(--al-space-2); font-weight: var(--al-weight-medium); }
+.zt-skills dd { margin: 0; }
+.zt-skills__list { margin: 0; padding: 0; list-style: none; --al-cluster-gap: var(--al-space-2); }
+
+/* Offices: a card each; its map, when it's asked for, at the foot. */
+.zt-offices { --al-grid-min: 17rem; margin: 0; padding: 0; list-style: none; }
+.zt-office__name { margin: 0; font-size: var(--al-text-lg); font-weight: var(--al-weight-medium); letter-spacing: var(--al-tracking-none); }
+.zt-office__address { font-style: normal; }
+.zt-office__facts { display: flex; flex-direction: column; gap: var(--al-space-2); margin: 0; font-size: var(--al-text-sm); }
+.zt-office__facts dt { color: var(--al-color-text-muted); }
+.zt-office__facts dd { margin: 0; }
+.zt-map { display: flex; flex-wrap: wrap; align-items: center; gap: var(--al-space-3) var(--al-space-5); margin-block-start: auto; }
+.zt-map__frame { inline-size: 100%; aspect-ratio: 4 / 3; border: var(--al-border-hairline) solid var(--al-color-line); border-radius: var(--al-radius-sm); }
+
+/* A form: its fields one under another. */
+.zt-form { display: flex; flex-direction: column; gap: var(--al-space-5); }
+
+/* A page made of blocks (contact.html, resume.html): its heading, with a
+   photo beside it when it has one. */
+.zt-blocks-head { gap: var(--al-space-4); }
+.zt-blocks-head--photo { display: flex; flex-direction: row; align-items: flex-start; gap: var(--al-space-6); }
+.zt-blocks-head__photo { inline-size: 6rem; block-size: 6rem; font-size: var(--al-text-2xl); }
+.zt-blocks-head__text { display: flex; flex-direction: column; gap: var(--al-space-3); min-inline-size: 0; }
+.zt-blocks-head__text h1 { margin: 0; font-size: var(--al-text-3xl); }
+.zt-blocks-head__text .al-page-head__lede { margin: 0; }
+.zt-blocks-head__status { margin: 0; }
+.zt-blocks-head__actions { margin-block-start: var(--al-space-2); }
+.zt-blocks-head__links { margin: 0; padding: 0; list-style: none; --al-cluster-gap: var(--al-space-2) var(--al-space-5); }
+.zt-blocks-head__links .al-link { display: inline-flex; align-items: center; gap: var(--al-space-1-5); }
+.zt-blocks-head__actions .al-button .al-icon { margin-inline-end: var(--al-space-1-5); }
+@media (max-width: 40rem) { .zt-blocks-head--photo { flex-direction: column; } }
+/* The first block follows the heading closely: the heading has its own rule. */
+.zt-blocks-page + .zt-block, .zt-blocks-page + .zt-resume > .zt-block:first-child { border-block-start: 0; padding-block-start: var(--al-space-2); }
+
+/* A résumé on paper: its own pages, without the site around them. */
+@media print {
+  body:has(.zt-resume) :is(.al-site-header, .al-footer, .al-back-to-top, .zt-blocks-head__actions, .al-breadcrumbs) { display: none; }
+  .zt-resume .al-section { padding-block: var(--al-space-4); }
+  .zt-resume :is(.al-timeline > li, .zt-skills__group, .al-summary-list__row) { break-inside: avoid; }
+  .zt-resume a { color: inherit; text-decoration: none; }
+}
 
 /* ---- search ------------------------------------------------------------------------------ */
 

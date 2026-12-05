@@ -10,6 +10,8 @@ The theme's defaults are in its `theme.toml`. To change one, set the same key un
 
 The header shows your site's title (with a logo, if you set one), your menu, the language link and the theme button. Under the medium breakpoint the menu folds behind a button.
 
+{{ <figure src="/screenshots/header.webp" alt="The header: the logo and site title at the start; search, the menu, the language link and the theme button at the end." caption="The header, with a logo, a menu of three links and a group, and its tools." width={1200} height={81} /> }}
+
 ```toml
 [extra.header]
 logo = "logo.svg"      # a path in static/, shown before the title
@@ -34,9 +36,28 @@ name = "Subscribe"
 url = "@/subscribe.md"
 ```
 
+A menu item with `items` in place of a `url` is a group. In the bar, it's a button that opens its links below it; in the folded menu, its name sits over them. Each link can have a line about it, shown in the bar.
+
+```toml
+[[extra.menu.en]]
+name = "Examples"
+items = [
+  { name = "Landing page", url = "@/landing.md", description = "A hero, then sections" },
+  { name = "Projects", url = "@/projects/_index.md", description = "A section's pages as cards" },
+]
+```
+
+{{ <figure src="/screenshots/menu-group.webp" alt="The header with the Examples group open: a list below it of five links, each with a line about it; Landing page, the current page, in the accent." caption="A group, open. On one of its pages, the group is underlined, as a link to the current section is." width={1200} height={368} /> }}
+
+{{ <figure src="/screenshots/menu-folded.webp" alt="The folded menu on a phone: About and Blog, then the word Examples over its five links, set in, then Docs and the language link." caption="Folded, on a phone." width={420} height={707} /> }}
+
+It opens and closes without a script, and Escape or a click outside closes it. The script only keeps the button's state for screen readers, and places the list in browsers that can't anchor it in CSS.
+
 ## The home page
 
 The home page is your `content/_index.md`. Its hero comes from `[extra.hero]` in that file's front matter, and its content follows the hero.
+
+{{ <figure src="/screenshots/hero-light.webp" alt="The home page's hero: a title, a lede and links, on the drawn pattern, with a profile picture in the focal tile's place." caption="The hero, with `image_style = \"portrait\"` and no image: a placeholder in the focal tile's place." width={1200} height={336} /> }}
 
 ```toml
 +++
@@ -105,9 +126,13 @@ animate = true               # let it draw itself in, once
 | `extra.page.page_nav` | true | Links to the pages either side, at the foot |
 | `extra.page.back_to_top_after` | 0.5 | Show "Back to top" once the page has scrolled this many screens |
 
-A page can show or hide its own contents with `toc = true` or `toc = false` under `[extra]` in its front matter, and set a social image with `image = "cover.png"`, with `image_alt` for what it shows. `robots = "noindex"` keeps a page out of search engines' results, for a page like a legal notice or a thank-you page; it takes any value of the robots meta tag, such as `"noindex, nofollow"`.
+A page can show or hide its own contents with `toc = true` or `toc = false` under `[extra]` in its front matter, and set a social image with `image = "cover.png"`, with `image_alt` for what it shows. `robots = "noindex"` keeps a page out of search engines' results, for a page like a legal notice or a thank-you page; it takes any value of the robots meta tag, such as `"noindex, nofollow"`. A page with `noindex` is left out of the sitemap too, and so are a section's numbered pages.
+
+{{ <figure src="/screenshots/toc.webp" alt="A page of this guide: \"On this page\" in a column beside it, breadcrumbs, the title, a lede and the reading time." caption="\"On this page\" beside a page with four or more `h2` headings." width={1200} height={750} /> }}
 
 ## The footer
+
+{{ <figure src="/screenshots/footer.webp" alt="The footer: two lines of credits at the start; Archive, Tags, GitHub and the feed at the end." caption="The footer, with its credits and four links." width={1144} height={70} /> }}
 
 ```toml
 [[extra.footer.links.en]]
@@ -134,7 +159,7 @@ feed_link = true   # an icon linking the Atom feed, after the links
 
 ## Sharing and search
 
-Each page describes itself to the sites and apps that preview links: Open Graph (Facebook, LinkedIn, Slack, Discord, Mastodon and most others) and X's cards. It describes itself to search engines too, with schema.org data: the site on the home page, a blog post for each dated page, and a web page for the rest. With nothing set, the tags use each page's title, description, date, tags, authors and image, then the site's. A local image, beside the page or in static/, is described with its size, and scaled down to 1200 pixels wide if it's wider, so previews load a small file; one that isn't there is left out rather than linked. Set only what you want to add:
+Each page describes itself to the sites and apps that preview links: Open Graph (Facebook, LinkedIn, Slack, Discord, Mastodon and most others) and X's cards. It describes itself to search engines too, with schema.org data: the site on the home page, a blog post for each dated page, and a web page for the rest. With nothing set, the tags use each page's title, description, date, tags, authors and image, then the site's. A page's `image` is beside it when the page is a folder with its images (`post/index.md`, or a section's `_index.md`), and otherwise a path in static/ (`"cover.png"` or `"/cover.png"`). A local image is described with its size, and scaled down to 1200 pixels wide if it's wider, so previews load a small file. If a page's image isn't there, the site's is used; if that isn't there either, there's no image, rather than a link to nothing. Set only what you want to add:
 
 ```toml
 [extra.social]
@@ -149,13 +174,16 @@ same_as = ["https://github.com/you"]     # your profiles elsewhere
 
 Each profile in `same_as` is also linked as `rel="me"`, so a profile that links back to the site can show that link as verified, as Mastodon does.
 
-`enabled = false` turns all of the tags off, and `schema_org = false` just the schema.org data.
+`enabled = false` turns all of the tags off but the `rel="me"` links, and `schema_org = false` just the schema.org data.
+
+{{ <figure src="/screenshots/search.webp" alt="The search page: a search field with \"pattern\" typed in it, the number of results, and each result's title and an extract with the word marked." caption="Search, as people type: the address keeps the query, so a search can be shared." width={1200} height={750} /> }}
 
 ## Everything else
 
 | Key | Does |
 |---|---|
 | `extra.search.page` | The search page (`"@/search.md"`): adds a search button to the header |
+| `extra.forms` | Where forms send what people write: a form service, Netlify Forms or a page; see [Forms](@/docs/pages.md#forms) |
 | `extra.favicon` | Your own icon, in static/; the theme's star by default |
 | `extra.author` | Who the copyright line names; `author` by default, then the title |
 | `extra.stylesheets` | Your own CSS files, in static/, loaded after the theme's |
