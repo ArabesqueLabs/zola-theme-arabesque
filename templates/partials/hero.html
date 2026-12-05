@@ -1,0 +1,57 @@
+{#- The hero at the top of the home page and of a landing page, with the
+    site header (sticky, on the page's ground, as on every page; or on the
+    pattern, when it isn't sticky). Set before including it: hero (a table
+    of eyebrow, title, lede, actions, links, caption, image…), title and
+    lede (what it shows without its own), pattern and animate. -#}
+{%- set sticky = config.extra.header.sticky -%}
+{%- if sticky %}{% include "partials/header.html" %}{% endif %}
+{#- A logo or a profile picture, in the focal tile's place: image (in
+    static/, or an address), image_alt, and image_style "logo" (as it is,
+    the default) or "portrait" (cropped to a circle); or, with no image,
+    initials, in a circle; or, a portrait with neither, an anonymous profile
+    picture, as a placeholder. #}
+{%- set media = hero.image is defined or hero.initials is defined or hero.image_style | default(value="") == "portrait" %}
+<div class="zt-hero{% if pattern %} al-pattern al-pattern--hero{% endif %}{% if media %} zt-hero--media{% endif %}">
+  {%- if pattern %}
+  <div class="al-pattern__art" aria-hidden="true" data-pattern-hero{% if animate %} data-pattern-animate{% endif %}{% if media %} data-pattern-focal="false"{% endif %}></div>
+  {%- endif %}
+  {%- if not sticky %}{% include "partials/header.html" %}{% endif %}
+  <section class="al-page zt-hero__body" aria-labelledby="zt-hero-title">
+    {%- if media %}{% include "partials/hero_media.html" %}{% endif %}
+    {%- if hero.eyebrow is defined %}
+    <p class="al-eyebrow zt-hero__eyebrow">{{ hero.eyebrow }}</p>
+    {%- endif %}
+    <h1 class="al-display zt-hero__title" id="zt-hero-title">{{ hero.title or title }}</h1>
+    {%- set lede = hero.lede or lede %}
+    {%- if lede %}
+    <p class="al-lede zt-hero__lede">{{ lede }}</p>
+    {%- endif %}
+    {%- set actions = hero.actions | default(value=[]) %}
+    {%- if actions | length > 0 %}
+    <div class="al-cluster zt-hero__actions">
+      {%- for action in actions %}
+      {%- set href = <zt.url path={action.url} /> %}
+      {%- if loop.first %}
+      <a class="al-button al-button--primary" href="{{ href | safe }}">{{ action.name }}</a>
+      {%- else %}
+      <a class="al-link al-link--arrow" href="{{ href | safe }}">{{ action.name }}{{ <zt.icon name="arrow" class="al-mirror" /> }}</a>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    {%- set links = hero.links | default(value=[]) %}
+    {%- if links | length > 0 %}
+    <ul class="al-cluster zt-hero__links" role="list">
+      {%- for link in links %}
+      {%- if link.url is defined %}{% set href = <zt.url path={link.url} /> %}
+      {%- elif link.icon == "feed" and config.generate_feeds %}{% set href = get_url(path=config.feed_filenames[0], lang=lang) %}
+      {%- else %}{% continue %}{% endif %}
+      <li><a class="al-button al-button--icon al-button--quiet" href="{{ href | safe }}" aria-label="{{ link.name }}" title="{{ link.name }}">{{ <zt.icon name={link.icon | default(value="external")} /> }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- if pattern and hero.caption is defined %}
+    <p class="al-pattern__caption" data-pattern-caption>{{ hero.caption }}</p>
+    {%- endif %}
+  </section>
+</div>

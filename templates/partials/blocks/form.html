@@ -1,0 +1,60 @@
+{#- A form, sent where [extra.forms] says (a form service, or a page), or
+    where the block says:
+      action = "https://formspree.io/f/abcdwxyz"   # optional: [extra.forms]'s by default
+      submit = "Send"                              # the button; "Send" by default
+      fields = [
+        { name = "name", label = "Your name" },
+        { name = "email", label = "Email address", type = "email" },
+        { name = "topic", label = "What it's about", type = "select", options = ["A question", "An order"] },
+        { name = "message", label = "Message", type = "textarea", hint = "A few lines is plenty." },
+        { name = "phone", label = "Phone number", type = "tel", optional = true },
+        { name = "consent", label = "I agree to be contacted about this", type = "checkbox" },
+      ]
+      hidden = { _subject = "From the contact page" }   # sent as they are
+    type: text (the default), email, tel, url, number, textarea, select or
+    checkbox. Every field is needed unless it's optional, which its label
+    says. error: the message when it's left empty, in place of "Enter …".
+    With the script, it's checked when it's sent, and the errors are listed
+    at the top (js/validate.js); without, the browser checks it. -#}
+{%- set forms = config.extra.forms %}
+{%- set action = block.action | default(value=forms.action) %}
+{%- set netlify = block.netlify | default(value=forms.netlify) %}
+{%- if not action and not netlify %}{{ throw(message="A form block in " ~ current.relative_path ~ " has nowhere to send: set `action` under [extra.forms] in config.toml, or on the block.") }}{% endif %}
+{%- set fid = block.id | default(value="zt-block-" ~ n) ~ "-form" %}
+{%- set name = block.name | default(value=fid) %}
+<form class="zt-form" id="{{ fid }}"{% if action %} action="{{ <zt.url path={action} /> | safe }}"{% endif %} method="{{ block.method | default(value=forms.method) }}" data-validate
+  {%- if netlify %} name="{{ name }}" data-netlify="true"{% if forms.honeypot %} netlify-honeypot="{{ forms.honeypot }}"{% endif %}{% endif %}>
+  {%- if netlify %}<input type="hidden" name="form-name" value="{{ name }}">{% endif %}
+  {%- for key, value in block.hidden | default(value={}) %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+  {%- if forms.honeypot %}
+  <p class="al-visually-hidden" aria-hidden="true"><label>Leave this empty <input type="text" name="{{ forms.honeypot }}" tabindex="-1" autocomplete="off"></label></p>
+  {%- endif %}
+  {%- for field in block.fields | default(value=[]) %}
+  {%- set id = fid ~ "-" ~ field.name %}
+  {%- set type = field.type | default(value="text") %}
+  {%- set optional = field.optional | default(value=false) %}
+  {%- set auto = field.autocomplete | default(value=type if type in ["email", "tel", "url"] else ("name" if field.name == "name" else "")) %}
+  <div class="al-field">
+    {%- if type == "checkbox" %}
+    <div class="al-choices">
+      <label class="al-choice"><input type="checkbox" id="{{ id }}" name="{{ field.name }}" value="{{ field.value | default(value='yes') }}"{% if not optional %} required{% endif %} data-label="{{ field.label | lower }}"{% if field.error is defined %} data-error="{{ field.error }}"{% endif %}>{{ field.label }}{% if optional %} <span class="al-label__optional">{{ t.optional }}</span>{% endif %}</label>
+    </div>
+    {%- else %}
+    <label class="al-label" for="{{ id }}">{{ field.label }}{% if optional %} <span class="al-label__optional">{{ t.optional }}</span>{% endif %}</label>
+    {%- if field.hint is defined %}<p class="al-hint" id="{{ id }}-hint">{{ field.hint }}</p>{% endif %}
+    {%- set attrs %} id="{{ id }}" name="{{ field.name }}"{% if field.hint is defined %} aria-describedby="{{ id }}-hint"{% endif %}{% if not optional %} required{% endif %}{% if auto %} autocomplete="{{ auto }}"{% endif %} data-label="{{ field.label | lower }}"{% if field.error is defined %} data-error="{{ field.error }}"{% endif %}{% endset %}
+    {%- if type == "textarea" %}
+    <textarea class="al-textarea"{{ attrs | safe }} rows="{{ field.rows | default(value=5) }}"></textarea>
+    {%- elif type == "select" %}
+    <select class="al-select"{{ attrs | safe }}>
+      <option value=""></option>
+      {%- for option in field.options | default(value=[]) %}<option>{{ option }}</option>{% endfor %}
+    </select>
+    {%- else %}
+    <input class="al-input" type="{{ type }}"{{ attrs | safe }}{% if type == "email" %} spellcheck="false"{% endif %}>
+    {%- endif %}
+    {%- endif %}
+  </div>
+  {%- endfor %}
+  <div><button type="submit" class="al-button al-button--primary">{{ block.submit | default(value=t.send) }}</button></div>
+</form>

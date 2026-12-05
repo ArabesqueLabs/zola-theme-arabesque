@@ -18,6 +18,9 @@ weight = 1
 ```toml
 theme = "arabesque"
 
+[markdown]
+bottom_footnotes = true
+
 [markdown.highlighting]
 light_theme = "arabesque-light"
 dark_theme = "arabesque-dark"
@@ -26,11 +29,13 @@ add_color_scheme = false
 ```
 {% </code> %}
 
-يلوّن الجزء الثاني الشيفرة بألوان نظام التصميم، في المظهرين الفاتح والداكن، كما يختار زر المظهر (ويترك `add_color_scheme = false` ذلك للقالب). ودونه، يلوّن نص القالب البرمجي بنفسه اللغات التي يعرفها (HTML وCSS وJavaScript وJSON والصدفة).
+يجمع `bottom_footnotes` الحواشي في أسفل الصفحة، ولكل منها رابط يعود إلى حيث ذُكرت؛ ودونه، يضيف نص القالب البرمجي هذه الروابط. (وإن كان في `config.toml` جدول `[markdown]` أصلًا، فأضف السطر إليه.) ويلوّن الجزء الأخير الشيفرة بألوان نظام التصميم، في المظهرين الفاتح والداكن، كما يختار زر المظهر (ويترك `add_color_scheme = false` ذلك للقالب). ودونه، يلوّن نص القالب البرمجي بنفسه اللغات التي يعرفها (HTML وCSS وJavaScript وJSON والصدفة).
 
 ## شاهده يعمل
 
 {{ <command text="zola serve" /> }}
+
+{{ <figure src="/screenshots/home-light-ar.webp" alt="الصفحة الرئيسية للعرض التجريبي: الترويسة، والواجهة على النقش بعنوان ومقدمة وروابط، وآخر المقالات تحتها." caption="ما يعرضه `zola serve`: الواجهة، ثم آخر المقالات." width={1200} height={750} /> }}
 
 افتح العنوان الذي يطبعه. تعرض الصفحة الرئيسية ملف `content/_index.md` مع الواجهة، ثم أحدث المقالات من `content/blog/`. وبعد ذلك أضف قائمة وتذييلًا ولغة ثانية: راجع [الإعداد](@/docs/configuration.ar.md).
 
