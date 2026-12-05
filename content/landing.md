@@ -68,6 +68,28 @@ items = [
 ]
 
 [[extra.blocks]]
+type = "team"
+eyebrow = "Who makes it"
+title = "Meet the team"
+items = [
+  { name = "Huda Mansour", role = "Founder", text = "Started Souk to sell her family's dates." },
+  { name = "Omar Khatib", role = "Engineer", text = "Keeps the shops fast, in both directions." },
+  { name = "Sara Nouri", role = "Design", text = "Draws the pages, and the pattern behind them." },
+]
+
+[[extra.blocks]]
+type = "pricing"
+id = "pricing"
+eyebrow = "Pricing"
+title = "Pay for the shops you run"
+yearly_note = "Two months free"
+items = [
+  { name = "Starter", description = "For one shop", monthly = "$9", yearly = "$90", features = ["One shop", "Both languages", "Payment links"], action = { name = "Start with Starter", url = "#faq" } },
+  { name = "Pro", description = "For a small business", monthly = "$29", yearly = "$290", featured = true, features = ["Five shops", "Your own domains", "Help by email"], action = { name = "Start with Pro", url = "#faq" } },
+  { name = "Markets", description = "For a group of shops", price = "Let's talk", features = ["As many shops as you need", "A call to set up"], action = { name = "Get in touch", url = "@/contact.md" } },
+]
+
+[[extra.blocks]]
 type = "faq"
 id = "faq"
 title = "Questions"

@@ -169,6 +169,7 @@ same_as = ["https://github.com/you"]     # حساباتك في أماكن أخر
 | المفتاح | وظيفته |
 |---|---|
 | `extra.search.page` | صفحة البحث (`"@/search.md"`): تضيف زر بحث إلى الترويسة |
+| `extra.forms` | أين ترسل النماذج ما يكتبه الناس: خدمة نماذج، أو Netlify Forms، أو صفحة؛ انظر [النماذج](@/docs/pages.ar.md#forms) |
 | `extra.favicon` | أيقونتك أنت، في static/؛ والافتراضية نجمة القالب |
 | `extra.author` | من يسمّيه سطر حقوق النشر؛ والافتراضي `author`، ثم العنوان |
 | `extra.stylesheets` | ملفات CSS الخاصة بك، في static/، وتُحمَّل بعد ملفات القالب |

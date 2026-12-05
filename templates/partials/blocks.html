@@ -4,8 +4,9 @@
     eyebrow, a title and a lede over what its type shows:
 
       [[extra.blocks]]
-      type = "features"       # content, latest, features, logos,
-                              # testimonials, stats, steps, faq or cta
+      type = "features"       # content, latest, features, logos, testimonials,
+                              # stats, steps, faq, cta, pricing, team,
+                              # timeline, facts, skills, offices or form
       id = "why"              # to link to it: #why
       eyebrow = "Why Souk"
       title = "Everything a shop needs"
@@ -36,7 +37,7 @@
 {#- A call to action is its own title, on its own ground. #}
 {%- include "partials/blocks/cta.html" %}
 {%- continue %}
-{%- elif not block.type in ["features", "logos", "testimonials", "stats", "steps", "faq"] %}
+{%- elif not block.type in ["features", "logos", "testimonials", "stats", "steps", "faq", "pricing", "team", "timeline", "facts", "skills", "offices", "form"] %}
 {%- continue %}
 {%- endif %}
 
@@ -65,6 +66,13 @@
     {%- elif block.type == "stats" %}{% include "partials/blocks/stats.html" %}
     {%- elif block.type == "steps" %}{% include "partials/blocks/steps.html" %}
     {%- elif block.type == "faq" %}{% include "partials/blocks/faq.html" %}
+    {%- elif block.type == "pricing" %}{% include "partials/blocks/pricing.html" %}
+    {%- elif block.type == "team" %}{% include "partials/blocks/team.html" %}
+    {%- elif block.type == "timeline" %}{% include "partials/blocks/timeline.html" %}
+    {%- elif block.type == "facts" %}{% include "partials/blocks/facts.html" %}
+    {%- elif block.type == "skills" %}{% include "partials/blocks/skills.html" %}
+    {%- elif block.type == "offices" %}{% include "partials/blocks/offices.html" %}
+    {%- elif block.type == "form" %}{% include "partials/blocks/form.html" %}
     {%- endif %}
   </div>
 </section>

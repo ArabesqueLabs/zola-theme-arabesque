@@ -46,10 +46,11 @@ A page whose section is sorted shows the pages either side at its foot: Newer an
 
 ## More templates
 
-Two templates go beyond Zola's usual ones. Give a page one with `template`:
+These go beyond Zola's usual templates. Give a page one with `template`:
 
 - **`archive.html`**: every page of a section, by year. Set `section = "blog/_index.md"` under `[extra]`; the home page's section by default.
 - **`search.html`**: search, in the browser, over the site's index for the page's language. Needs `build_search_index = true` and `[search] index_format = "fuse_json"` for each language, which indexes Arabic as well as English.
+- **`landing.html`**, **`contact.html`** and **`resume.html`**: pages made of blocks. See [Landing pages](@/docs/landing.md) and [Contact and résumé pages](@/docs/pages.md).
 
 ## Projects
 

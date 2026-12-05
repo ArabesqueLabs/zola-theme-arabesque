@@ -1,6 +1,6 @@
 +++
 title = "Landing pages"
-description = "A hero, then sections in the order you list them: features, logos, figures, steps, testimonials, questions and a call to action."
+description = "A hero, then sections in the order you list them: features, logos, figures, steps, testimonials, a team, pricing, questions and a call to action."
 weight = 6
 +++
 
@@ -64,8 +64,32 @@ All four are optional. Every text field takes Markdown. A type the theme doesn't
 | `testimonials` | What people said | `text`, `name`, `role`, `image` |
 | `faq` | Questions, their answers folded away | `question`, `answer` |
 | `cta` | A call to action, on the pattern | `actions = [{ name, url }]` |
+| `pricing` | Plans, with a monthly and yearly switch | `name`, `description`, `monthly` and `yearly` (or `price`, with `per`), `features`, `action = { name, url }`, `featured`, `ribbon`; and `yearly_note` on the block |
+| `team` | People, a card each | `name`, `role`, `text`, `image` (or `initials`, `tint`), `links = [{ name, url }]` |
+| `timeline` | What happened, in order, along a line | `time`, `title`, `place`, `text`, `current` |
+| `facts` | Labels and values, in rows | `label`, `value`, `url` |
+| `skills` | Groups of tags | `name`, `items = ["…"]` |
+| `offices` | Places to visit, with a map on request | `name`, `address`, `hours`, `phone`, `email`, `map = { lat, lon, zoom }` |
+| `form` | A form, sent to a form service | `fields`; see [Contact and résumé pages](@/docs/pages.md#forms) |
 
 An `icon` is one of the design system's: `arrow`, `board`, `calendar`, `check`, `copy`, `edit`, `external`, `file`, `info`, `language`, `mail`, `search`, `settings`, and others in `static/arabesque/icons.svg`. For any other, give an `image` instead.
+
+### Pricing and team
+
+A plan with both a `monthly` and a `yearly` price gets the switch above the plans; it works without a script. A plan with one `price` ("Free", "Let's talk") shows it in both. The `featured` plan is marked "Recommended", or with its own `ribbon`, and its button is the main one.
+
+```toml
+[[extra.blocks]]
+type = "pricing"
+yearly_note = "Two months free"
+items = [
+  { name = "Starter", monthly = "$9", yearly = "$90", features = ["One shop"], action = { name = "Start", url = "/signup/" } },
+  { name = "Pro", monthly = "$29", yearly = "$290", featured = true, features = ["Five shops"], action = { name = "Start", url = "/signup/" } },
+  { name = "Markets", price = "Let's talk", action = { name = "Get in touch", url = "@/contact.md" } },
+]
+```
+
+Someone without a photo gets their initials, on one of the design system's tints, in turn.
 
 Items are a list of tables. For many items, or long ones, the other TOML form reads more easily:
 

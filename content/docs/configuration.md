@@ -169,6 +169,7 @@ Each profile in `same_as` is also linked as `rel="me"`, so a profile that links 
 | Key | Does |
 |---|---|
 | `extra.search.page` | The search page (`"@/search.md"`): adds a search button to the header |
+| `extra.forms` | Where forms send what people write: a form service, Netlify Forms or a page; see [Forms](@/docs/pages.md#forms) |
 | `extra.favicon` | Your own icon, in static/; the theme's star by default |
 | `extra.author` | Who the copyright line names; `author` by default, then the title |
 | `extra.stylesheets` | Your own CSS files, in static/, loaded after the theme's |

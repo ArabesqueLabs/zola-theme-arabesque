@@ -336,9 +336,60 @@ function linkFootnotes() {
   }
 }
 
+// Forms (a form block): checked when they're sent, the GOV.UK way, with
+// the system's js/validate.js: the errors listed at the top, each beside its
+// field too. Every field that's needed, and every email address, is
+// checked; then the form goes where its action says. Without the script,
+// the browser checks the fields marked required itself.
+async function initForms() {
+  const forms = document.querySelectorAll("form[data-validate]");
+  if (!forms.length) return;
+  const { validateOnSubmit } = await import("../js/validate.js");
+  const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  for (const form of forms) {
+    form.noValidate = true;
+    const fields = [...form.querySelectorAll("[required], input[type=email]")];
+    const checks = fields.map((field) => ({ field, check: (value, el) => {
+      const named = (key, fallback) => el.dataset.error || say(key, fallback).replace("%label", el.dataset.label || "");
+      if (el.type === "checkbox") return el.required && !el.checked ? named("form_choose", "Select %label") : "";
+      if (!value.trim()) return el.required ? named(el.tagName === "SELECT" ? "form_choose" : "form_required", "Enter %label") : "";
+      if (el.type === "email" && !email.test(value.trim())) return say("form_email", "Enter an email address in the correct format, like name@example.com");
+      return "";
+    } }));
+    validateOnSubmit(form, checks, {
+      onValid: (f) => f.submit(),
+      title: say("form_problem", "There is a problem"),
+      prefix: say("form_error", "Error:"),
+      sprite: new URL(SPRITE, location.href).href,
+    });
+  }
+}
+
+// Maps (an offices block): a link to OpenStreetMap, until someone asks for
+// the map; only then does it load, from OpenStreetMap, in the page.
+function initMaps() {
+  for (const box of document.querySelectorAll("[data-map]")) {
+    const button = box.querySelector("[data-map-show]");
+    if (!button) continue;
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const lat = Number(box.dataset.lat), lon = Number(box.dataset.lon);
+      const d = 360 / 2 ** Number(box.dataset.zoom || 16);
+      const frame = document.createElement("iframe");
+      frame.className = "zt-map__frame";
+      frame.title = box.dataset.title || "";
+      frame.src = `https://www.openstreetmap.org/export/embed.html?bbox=${lon - d},${lat - d / 2},${lon + d},${lat + d / 2}&layer=mapnik&marker=${lat},${lon}`;
+      box.prepend(frame);
+      button.remove();
+    }, { once: true });
+  }
+}
+
 initSiteHeaders();
 initMenuGroups();
 linkFootnotes();
+initForms();
+initMaps();
 initThemeToggle();
 labelTasks();
 initMermaid();

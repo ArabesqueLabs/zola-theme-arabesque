@@ -65,6 +65,28 @@ items = [
 ]
 
 [[extra.blocks]]
+type = "team"
+eyebrow = "من يصنعه"
+title = "تعرّف على الفريق"
+items = [
+  { name = "هدى منصور", role = "المؤسِّسة", text = "أسّست «سوق» لتبيع تمور عائلتها." },
+  { name = "عمر الخطيب", role = "مهندس", text = "يُبقي المتاجر سريعة، في الاتجاهين." },
+  { name = "سارة نوري", role = "التصميم", text = "ترسم الصفحات، والنقش خلفها." },
+]
+
+[[extra.blocks]]
+type = "pricing"
+id = "pricing"
+eyebrow = "الأسعار"
+title = "ادفع مقابل المتاجر التي تديرها"
+yearly_note = "شهران مجانًا"
+items = [
+  { name = "البداية", description = "لمتجر واحد", monthly = "9 $", yearly = "90 $", features = ["متجر واحد", "باللغتين", "روابط الدفع"], action = { name = "ابدأ بالبداية", url = "#faq" } },
+  { name = "المحترف", description = "لعمل صغير", monthly = "29 $", yearly = "290 $", featured = true, features = ["خمسة متاجر", "نطاقاتك الخاصة", "مساعدة بالبريد"], action = { name = "ابدأ بالمحترف", url = "#faq" } },
+  { name = "الأسواق", description = "لمجموعة متاجر", price = "لنتحدّث", features = ["متاجر بقدر ما تحتاج", "مكالمة للإعداد"], action = { name = "تواصل معنا", url = "@/contact.md" } },
+]
+
+[[extra.blocks]]
 type = "faq"
 id = "faq"
 title = "أسئلة"

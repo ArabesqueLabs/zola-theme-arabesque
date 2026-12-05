@@ -1,0 +1,19 @@
+{#- What happened, in order, along a line (components/timeline):
+    {{ <timeline times={["2022 to now", "2018 to 2022"]} titles={["Lead designer", "Designer"]} places={["Souk", "Example Ltd"]} bodies={["Markdown.", ""]} /> }}
+    Every list but titles is optional; an empty string leaves that one out. -#}
+{%- component timeline(titles: array, times: array = [], places: array = [], bodies: array = []) -%}
+<ol class="al-timeline zt-timeline">
+  {%- for title in titles %}
+  {%- set i = loop.index0 %}
+  <li>
+    <span class="al-timeline__marker" aria-hidden="true"></span>
+    <div class="al-timeline__event">
+      {%- if times | length > i and times[i] %}<span class="al-timeline__time"><bdi>{{ times[i] | escape }}</bdi></span>{% endif %}
+      <h3 class="al-timeline__title">{{ title | escape }}</h3>
+      {%- if places | length > i and places[i] %}<p class="zt-timeline__place">{{ places[i] | escape }}</p>{% endif %}
+      {%- if bodies | length > i and bodies[i] %}<div class="al-timeline__body">{{ bodies[i] | markdown | safe }}</div>{% endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>
+{%- endcomponent timeline -%}

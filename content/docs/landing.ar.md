@@ -1,6 +1,6 @@
 +++
 title = "صفحات الهبوط"
-description = "واجهة، ثم أقسام بالترتيب الذي تذكرها به: الميزات، والشعارات، والأرقام، والخطوات، والشهادات، والأسئلة، ودعوة إلى إجراء."
+description = "واجهة، ثم أقسام بالترتيب الذي تذكرها به: الميزات، والشعارات، والأرقام، والخطوات، والشهادات، والفريق، والأسعار، والأسئلة، ودعوة إلى إجراء."
 weight = 6
 +++
 
@@ -64,8 +64,32 @@ lede = "جملة تحت العنوان، بصيغة *Markdown*."
 | `testimonials` | ما قاله الناس | `text`، `name`، `role`، `image` |
 | `faq` | أسئلة، وأجوبتها مطويّة | `question`، `answer` |
 | `cta` | دعوة إلى إجراء، على النقش | `actions = [{ name, url }]` |
+| `pricing` | خطط، مع مفتاح بين الشهري والسنوي | `name`، `description`، `monthly` و`yearly` (أو `price`، مع `per`)، `features`، `action = { name, url }`، `featured`، `ribbon`؛ و`yearly_note` على الكتلة |
+| `team` | أشخاص، بطاقة لكل منهم | `name`، `role`، `text`، `image` (أو `initials`، `tint`)، `links = [{ name, url }]` |
+| `timeline` | ما حدث، بالترتيب، على خط | `time`، `title`، `place`، `text`، `current` |
+| `facts` | تسميات وقيم، في صفوف | `label`، `value`، `url` |
+| `skills` | مجموعات من الوسوم | `name`، `items = ["…"]` |
+| `offices` | أماكن للزيارة، مع خريطة عند الطلب | `name`، `address`، `hours`، `phone`، `email`، `map = { lat, lon, zoom }` |
+| `form` | نموذج، يُرسل إلى خدمة نماذج | `fields`؛ انظر [صفحات التواصل والسيرة الذاتية](@/docs/pages.ar.md#forms) |
 
 الـ `icon` واحدة من أيقونات نظام التصميم: `arrow`، `board`، `calendar`، `check`، `copy`، `edit`، `external`، `file`، `info`، `language`، `mail`، `search`، `settings`، وغيرها في `static/arabesque/icons.svg`. ولغيرها، استخدم `image`.
+
+### التسعير والفريق
+
+الخطة التي لها سعر `monthly` وسعر `yearly` معًا تحصل على المفتاح فوق الخطط؛ ويعمل دون نص برمجي. والخطة ذات السعر الواحد `price` («مجانًا»، «لنتحدّث») تعرضه في الحالتين. وتُميَّز الخطة `featured` بـ«موصى به»، أو بشريطها `ribbon`، ويكون زرّها هو الرئيسي.
+
+```toml
+[[extra.blocks]]
+type = "pricing"
+yearly_note = "شهران مجانًا"
+items = [
+  { name = "البداية", monthly = "9 $", yearly = "90 $", features = ["متجر واحد"], action = { name = "ابدأ", url = "/signup/" } },
+  { name = "المحترف", monthly = "29 $", yearly = "290 $", featured = true, features = ["خمسة متاجر"], action = { name = "ابدأ", url = "/signup/" } },
+  { name = "الأسواق", price = "لنتحدّث", action = { name = "تواصل معنا", url = "@/contact.md" } },
+]
+```
+
+ومن لا صورة له يحصل على الأحرف الأولى من اسمه، على إحدى درجات ألوان نظام التصميم، بالتناوب.
 
 العناصر قائمة من الجداول. وللعناصر الكثيرة أو الطويلة، فالصيغة الأخرى في TOML أسهل قراءة:
 

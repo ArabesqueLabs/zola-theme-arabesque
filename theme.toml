@@ -90,6 +90,19 @@ back_to_top_after = 0.5
 # and `[search] index_format = "fuse_json"` in config.toml.
 page = ""
 
+[extra.forms]
+# Where forms send what people write (a form block, as on a contact page):
+# a form service's address (Formspree, Basin, Getform…), or a page in this
+# site; "" for none. A form block can name its own `action` instead.
+action = ""
+# "post" for a form service; "get" sends the answers in the address.
+method = "post"
+# Mark forms for Netlify Forms, which needs no action (data-netlify).
+netlify = false
+# A field people leave empty and bots fill in, hidden, so a service can tell
+# them apart: "_gotcha" (Formspree), "bot-field" (Netlify), or "" for none.
+honeypot = "_gotcha"
+
 [extra.social]
 # Tags that describe each page to the sites and apps that preview links:
 # Open Graph (Facebook, LinkedIn, Slack, Discord, Mastodon…), X's cards, and
@@ -227,6 +240,27 @@ instagram_view = "See this post on Instagram"
 instagram = "Instagram post"
 project_website = "Website"
 project_source = "Source"
+# Pricing, forms, maps and the résumé.
+monthly = "Monthly"
+yearly = "Yearly"
+billing = "Billing"
+per_month = "/ month"
+per_year = "/ year"
+recommended = "Recommended"
+optional = "(optional)"
+send = "Send"
+form_problem = "There is a problem"
+form_error = "Error:"
+form_required = "Enter %label"
+form_choose = "Select %label"
+form_email = "Enter an email address in the correct format, like name@example.com"
+map_show = "Show the map"
+map_open = "Open in OpenStreetMap"
+map_title = "Map of %name"
+resume_pdf = "Download as PDF"
+office_hours = "Hours"
+phone = "Phone"
+email = "Email"
 footnote_back = "Back to the text"
 footnote_back_n = "Back to the text, %n"
 
@@ -305,5 +339,26 @@ instagram_view = "اعرض هذا المنشور على Instagram"
 instagram = "منشور على Instagram"
 project_website = "الموقع"
 project_source = "الشيفرة المصدرية"
+# التسعير، والنماذج، والخرائط، والسيرة الذاتية.
+monthly = "شهريًا"
+yearly = "سنويًا"
+billing = "الفوترة"
+per_month = "/ شهر"
+per_year = "/ سنة"
+recommended = "موصى به"
+optional = "(اختياري)"
+send = "أرسل"
+form_problem = "هناك مشكلة"
+form_error = "خطأ:"
+form_required = "أدخل %label"
+form_choose = "اختر %label"
+form_email = "أدخل عنوان بريد إلكتروني بالصيغة الصحيحة، مثل name@example.com"
+map_show = "اعرض الخريطة"
+map_open = "افتح في OpenStreetMap"
+map_title = "خريطة %name"
+resume_pdf = "نزّل بصيغة PDF"
+office_hours = "الساعات"
+phone = "الهاتف"
+email = "البريد الإلكتروني"
 footnote_back = "العودة إلى النص"
 footnote_back_n = "العودة إلى النص، %n"
