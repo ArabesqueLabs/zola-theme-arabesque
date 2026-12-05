@@ -1,0 +1,36 @@
+{#- Places to visit, a card each: the address, opening hours, a phone
+    number and an email, and a map that loads only when it's asked for
+    (OpenStreetMap; a link to it without a script):
+      items = [
+        { name = "Cairo", address = """
+            12 Talaat Harb Street
+            Cairo 11511, Egypt""",
+          hours = "Sunday to Thursday, 9 to 5", phone = "+20 2 0000 0000",
+          email = "cairo@example.com", map = { lat = 30.0478, lon = 31.2400 } },
+      ]
+    map: where it is; zoom (16 by default) for how close. -#}
+<ul class="al-grid zt-offices" role="list">
+  {%- for office in block.items | default(value=[]) %}
+  <li class="al-card zt-office">
+    <h3 class="zt-office__name">{{ office.name }}</h3>
+    {%- if office.address is defined %}
+    <address class="zt-office__address">{% for line in office.address | trim | split(pat="
+") %}{{ line | trim }}{% if not loop.last %}<br>{% endif %}{% endfor %}</address>
+    {%- endif %}
+    {%- if office.hours is defined or office.phone is defined or office.email is defined %}
+    <dl class="zt-office__facts">
+      {%- if office.hours is defined %}<div><dt>{{ t.office_hours }}</dt><dd>{{ office.hours }}</dd></div>{% endif %}
+      {%- if office.phone is defined %}<div><dt>{{ t.phone }}</dt><dd><a href="tel:{{ office.phone | replace(from=' ', to='') }}"><bdi>{{ office.phone }}</bdi></a></dd></div>{% endif %}
+      {%- if office.email is defined %}<div><dt>{{ t.email }}</dt><dd><a href="mailto:{{ office.email }}">{{ office.email }}</a></dd></div>{% endif %}
+    </dl>
+    {%- endif %}
+    {%- if office.map is defined %}
+    {%- set zoom = office.map.zoom | default(value=16) %}
+    <div class="zt-map" data-map data-lat="{{ office.map.lat }}" data-lon="{{ office.map.lon }}" data-zoom="{{ zoom }}" data-title="{{ t.map_title | replace(from='%name', to=office.name) }}">
+      <button type="button" class="al-button al-button--sm" data-map-show hidden>{{ t.map_show }}</button>
+      <a class="al-link al-link--arrow" href="https://www.openstreetmap.org/?mlat={{ office.map.lat }}&amp;mlon={{ office.map.lon }}#map={{ zoom }}/{{ office.map.lat }}/{{ office.map.lon }}">{{ t.map_open }}{{ <zt.icon name="arrow" class="al-mirror" /> }}</a>
+    </div>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>

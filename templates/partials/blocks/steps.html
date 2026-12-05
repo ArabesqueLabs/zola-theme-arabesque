@@ -1,0 +1,15 @@
+{#- Numbered stages (the system's steps):
+      items = [
+        { title = "Install", text = "Add the theme to `themes/`." },
+      ] -#}
+<ol class="al-steps zt-steps">
+  {%- for item in block.items | default(value=[]) %}
+  <li>
+    <p class="al-steps__num"><bdi>{{ loop.index }}</bdi></p>
+    <h3 class="al-steps__title">{{ item.title }}</h3>
+    {%- if item.text is defined %}
+    <p class="al-steps__body">{{ item.text | markdown(inline=true) | safe }}</p>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ol>

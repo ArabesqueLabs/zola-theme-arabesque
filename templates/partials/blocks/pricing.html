@@ -1,0 +1,57 @@
+{#- Plans and their prices, side by side, with a switch between monthly and
+    yearly prices when any plan has both (radios: it works without a script):
+      yearly_note = "Two months free"   # beside the switch, optional
+      items = [
+        { name = "Starter", description = "For one shop", monthly = "$9", yearly = "$90",
+          features = ["One shop", "Both languages"], action = { name = "Start", url = "/signup/" } },
+        { name = "Pro", monthly = "$29", yearly = "$290", featured = true,   # ribbon = "Popular"
+          features = ["Five shops"], action = { name = "Start", url = "/signup/" } },
+        { name = "Shops", price = "Let's talk", features = ["As many as you need"] },
+      ]
+    price: one price in both modes ("Free", "Let's talk"), with `per` after it
+    if it needs one. featured: the plan to choose, marked "Recommended" (or
+    its own ribbon), and its button the main one. -#}
+{%- set plans = block.items | default(value=[]) %}
+{%- set_global both = false %}
+{%- for plan in plans %}{% if plan.monthly is defined and plan.yearly is defined %}{% set_global both = true %}{% endif %}{% endfor %}
+{%- set pid = block.id | default(value="zt-block-" ~ n) %}
+<div class="zt-pricing">
+  {%- if both %}
+  <div class="al-cluster zt-pricing__switch">
+    <fieldset class="al-segmented">
+      <legend class="al-visually-hidden">{{ t.billing }}</legend>
+      <label><input type="radio" name="{{ pid }}-period" value="monthly" checked>{{ t.monthly }}</label>
+      <label><input type="radio" name="{{ pid }}-period" value="yearly">{{ t.yearly }}</label>
+    </fieldset>
+    {%- if block.yearly_note is defined %}
+    <span class="al-badge al-badge--accent">{{ block.yearly_note }}</span>
+    {%- endif %}
+  </div>
+  {%- endif %}
+  <ul class="al-grid zt-pricing__plans" role="list">
+    {%- for plan in plans %}
+    <li class="al-card zt-plan{% if plan.featured %} al-card--selected{% endif %}{% if plan.monthly is defined and plan.yearly is defined %} zt-plan--both{% endif %}">
+      {%- if plan.featured %}<span class="al-ribbon">{{ plan.ribbon | default(value=t.recommended) }}</span>{% endif %}
+      <div class="al-card__header">
+        <h3>{{ plan.name }}</h3>
+        {%- if plan.description is defined %}<p class="al-card__description">{{ plan.description | markdown(inline=true) | safe }}</p>{% endif %}
+      </div>
+      <p class="zt-plan__price">
+        {%- if plan.monthly is defined %}<span class="zt-plan__monthly"><bdi class="zt-plan__amount">{{ plan.monthly }}</bdi> <span class="zt-plan__per">{{ t.per_month }}</span></span>{% endif %}
+        {%- if plan.yearly is defined %}<span class="zt-plan__yearly"><bdi class="zt-plan__amount">{{ plan.yearly }}</bdi> <span class="zt-plan__per">{{ t.per_year }}</span></span>{% endif %}
+        {%- if plan.price is defined %}<span><bdi class="zt-plan__amount zt-plan__amount--fixed">{{ plan.price }}</bdi>{% if plan.per is defined %} <span class="zt-plan__per">{{ plan.per }}</span>{% endif %}</span>{% endif %}
+      </p>
+      {%- if plan.features is defined %}
+      <ul class="zt-plan__features" role="list">
+        {%- for feature in plan.features %}
+        <li>{{ <zt.icon name="check" class="al-icon--sm" /> }}<span>{{ feature | markdown(inline=true) | safe }}</span></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- if plan.action is defined %}
+      <a class="al-button{% if plan.featured %} al-button--primary{% endif %} zt-plan__action" href="{{ <zt.url path={plan.action.url} /> | safe }}">{{ plan.action.name }}</a>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</div>
