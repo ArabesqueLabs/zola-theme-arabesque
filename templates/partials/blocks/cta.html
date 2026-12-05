@@ -1,0 +1,24 @@
+{#- A call to action, on the quiet pattern (the system's cta):
+      title = "Start your site"
+      lede = "One sentence."
+      actions = [
+        { name = "Read the guide", url = "@/docs/_index.md" },   # the first is the main one
+        { name = "See the source", url = "https://…" },
+      ] -#}
+<section class="al-section zt-block zt-block--cta"{% if block.id is defined %} id="{{ block.id }}"{% endif %}{% if title %} aria-labelledby="{{ head_id }}"{% endif %}>
+  <div class="al-page">
+    <div class="al-cta al-pattern al-pattern--quiet">
+      <div class="al-pattern__art" aria-hidden="true" data-pattern></div>
+      {%- if title %}<h2 class="al-cta__title" id="{{ head_id }}">{{ title }}</h2>{% endif %}
+      {%- if lede %}<p class="al-lede al-cta__lede">{{ lede | markdown(inline=true) | safe }}</p>{% endif %}
+      {%- set actions = block.actions | default(value=[]) %}
+      {%- if actions | length > 0 %}
+      <div class="al-cta__actions">
+        {%- for action in actions %}
+        <a class="al-button{% if loop.first %} al-button--primary{% endif %}" href="{{ <zt.url path={action.url} /> | safe }}">{{ action.name }}</a>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+    </div>
+  </div>
+</section>

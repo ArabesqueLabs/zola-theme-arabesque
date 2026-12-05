@@ -107,6 +107,6 @@ A heading's address comes from its words, or from an id you give it: this one is
 
 #### A fourth-level heading
 
-Headings below the page's title start at the second level; "On this page" lists the second-level ones.
+Headings below the page's title start at the second level; "On this page" lists the second-level ones. A footnote can be cited more than once, as this one is.[^1]
 
-[^1]: Footnotes gather at the foot of the page, after a hairline.
+[^1]: Footnotes gather at the foot of the page, after a hairline, each with a way back to where it's cited: one for each time it is.

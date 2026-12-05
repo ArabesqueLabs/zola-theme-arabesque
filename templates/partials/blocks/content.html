@@ -1,0 +1,3 @@
+{#- Markdown: the block's own `text`, or else the page's, below its +++. -#}
+{%- set md = block.text | default(value="") %}
+<div class="al-prose zt-prose zt-prose--wide">{% if md %}{{ md | markdown | safe }}{% else %}{{ content | safe }}{% endif %}</div>
